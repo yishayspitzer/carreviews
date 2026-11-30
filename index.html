@@ -119,16 +119,16 @@
     </div>
 
     <div class="filters" style="flex-wrap:wrap">
-      <div class="sw" style="flex:0 1 210px;min-width:130px;max-width:210px"><span id="searchIc"></span><input id="search" type="text"></div>
-      <select id="sort" style="flex:0 0 auto;width:96px;min-width:0;padding-inline:6px;font-size:13px">
+      <div class="sw" style="flex:2 1 180px;min-width:150px;max-width:none"><span id="searchIc"></span><input id="search" type="text"></div>
+      <select id="sort" style="flex:1 1 110px;width:auto;min-width:100px;max-width:none">
         <option value="code"></option>
         <option value="rating"></option>
         <option value="count"></option>
         <option value="new"></option>
         <option value="name"></option>
       </select>
-      <button type="button" id="mineBtn" class="ghost mineBtn"></button>
-      <button type="button" id="vcfAllBtn" class="ghost mineBtn" onclick="downloadCompanyContacts19()"></button>
+      <button type="button" id="mineBtn" class="ghost mineBtn" style="flex:1.2 1 130px;margin:0"></button>
+      <button type="button" id="vcfAllBtn" class="ghost mineBtn" style="flex:1.5 1 160px;margin:0" onclick="downloadCompanyContacts19()"></button>
     </div>
 
     <div id="bestBox" class="card hidden"></div>
@@ -139,7 +139,7 @@
   </div>
 
   <script src="lang.js?v=15"></script>
-  <script src="app.js?v=22"></script>
+  <script src="app.js?v=23"></script>
   <script src="extra.js?v=18"></script>
 </body>
 </html>
