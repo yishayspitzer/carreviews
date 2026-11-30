@@ -1861,6 +1861,8 @@ function userRevsHtml(uid){
         myEmail = session.user.email;
         myPhone = (session.user.user_metadata && session.user.user_metadata.phone) || '';
         loggedIn = true;
+        // v28: every real sign-in goes into the admin history (the server saves each sign-in once)
+        setTimeout(() => { sb.rpc('cr_log_login', { p_source: 'web' }).then(() => {}, () => {}); }, 0);
         $('authView').classList.add('hidden');
         $('mainView').classList.remove('hidden');
         await checkAdmin();
