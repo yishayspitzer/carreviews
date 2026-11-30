@@ -75,18 +75,24 @@
   <div id="mainView" class="hidden">
     <div id="bannedBanner" class="banner hidden"></div>
     <style>
-      .ctrlPanel{display:flex;flex-direction:column;gap:14px;padding:18px}
+      .ctrlPanel{display:flex;flex-direction:column;gap:12px;padding:16px}
       .ctrlPanel .toolbar{display:contents}
-      .ctrlPanel #tCompanies{order:0;margin:0}
-      .ctrlPanel .filters{order:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0}
-      .ctrlPanel .filters > *{height:46px;min-height:46px;box-sizing:border-box;margin:0;width:100%;max-width:none}
-      .ctrlPanel .filters .sw{grid-column:1/-1;position:relative}
-      .ctrlPanel .filters .sw input{height:100%;width:100%;box-sizing:border-box;margin:0}
-      .ctrlPanel .filters button{display:flex;align-items:center;justify-content:center;padding:0 10px;line-height:1.1}
-      .ctrlPanel .btns{order:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;border-top:1px solid rgba(100,116,139,.25);padding-top:14px;margin:0}
-      .ctrlPanel .btns > button{margin:0;width:100%;height:46px;min-height:46px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 10px;line-height:1.1}
+      .ctrlPanel #tCompanies{order:0;margin:0 0 2px;font-size:22px}
+      .ctrlPanel .filters{order:1;display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;gap:8px !important;margin:0 !important;padding:0 !important;width:100%}
+      .ctrlPanel .filters > *{flex:none !important;width:100% !important;max-width:none !important;min-width:0 !important;height:44px !important;min-height:44px !important;max-height:44px !important;box-sizing:border-box !important;margin:0 !important;position:static}
+      .ctrlPanel .filters .sw{display:block;position:relative !important}
+      .ctrlPanel .filters .sw input{height:100% !important;width:100% !important;box-sizing:border-box !important;margin:0 !important}
+      .ctrlPanel .filters button{display:flex !important;align-items:center;justify-content:center;padding:0 10px !important;line-height:1.1;white-space:normal;font-size:14px}
+      .ctrlPanel .filters select{display:block !important}
+      .ctrlPanel .btns{order:2;display:flex !important;flex-direction:column;gap:8px;border-top:1px solid rgba(100,116,139,.25);padding-top:12px;margin:0 !important;width:100%}
+      .ctrlPanel .btns > button{margin:0 !important;width:100% !important;max-width:none !important;height:44px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 10px !important;line-height:1.1;font-size:14px}
       .ctrlPanel .btns > button.hidden{display:none !important}
-      .ctrlPanel .btns > #addToggle{grid-column:1/-1}
+      .ctrlPanel .btns > #addToggle{order:-1}
+      @media (min-width:900px){
+        #mainView:not(.hidden){display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:16px;row-gap:0;grid-template-rows:repeat(30,auto);align-items:start}
+        #mainView > *{grid-column:2}
+        #mainView > .ctrlPanel{grid-column:1;grid-row:1 / -1;position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
+      }
     </style>
     <div class="card ctrlPanel">
     <div class="row toolbar">
@@ -154,7 +160,7 @@
   </div>
 
   <script src="lang.js?v=15"></script>
-  <script src="app.js?v=25"></script>
+  <script src="app.js?v=26"></script>
   <script src="extra.js?v=18"></script>
 </body>
 </html>
