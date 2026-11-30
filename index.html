@@ -118,8 +118,8 @@
       <button id="saveCompany"></button>
     </div>
 
-    <div class="filters">
-      <div class="sw"><span id="searchIc"></span><input id="search" type="text"></div>
+    <div class="filters" style="flex-wrap:wrap">
+      <div class="sw" style="flex:0 1 150px;min-width:110px;max-width:150px"><span id="searchIc"></span><input id="search" type="text"></div>
       <select id="sort">
         <option value="code"></option>
         <option value="rating"></option>
@@ -128,8 +128,8 @@
         <option value="name"></option>
       </select>
       <button type="button" id="mineBtn" class="ghost mineBtn"></button>
+      <button type="button" id="vcfAllBtn" class="ghost mineBtn" onclick="downloadCompanyContacts19()"></button>
     </div>
-    <div style="margin:0 0 10px"><button type="button" id="vcfAllBtn" class="ghost" onclick="downloadCompanyContacts19()"></button></div>
 
     <div id="bestBox" class="card hidden"></div>
     <div id="companies"></div>
@@ -139,7 +139,7 @@
   </div>
 
   <script src="lang.js?v=15"></script>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=21"></script>
   <script src="extra.js?v=18"></script>
 </body>
 </html>

@@ -895,7 +895,7 @@ function userRevsHtml(uid){
     };
     function vcfBtnLabel19() {
       const b = $('vcfAllBtn'); if (!b) return;
-      b.textContent = '⬇ ' + (lang === 'yi' ? 'דאונלאוד אלע קאמפאניס אלס קאנטעקטן (VCF)' : lang === 'he' ? 'הורד את כל החברות כאנשי קשר (VCF)' : 'Download all companies as contacts (VCF)');
+      b.textContent = '⬇ ' + (lang === 'yi' ? 'קאנטעקטן פון אלע קאמפאניס' : lang === 'he' ? 'אנשי קשר של כל החברות' : 'All companies contacts');
     }
 
     function renderUsers() {
