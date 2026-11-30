@@ -865,25 +865,38 @@ function userRevsHtml(uid){
         a.download = name; document.body.appendChild(a); a.click();
         setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
       };
-      if (kind === 'vcf') {
-        const vEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
-        const list = all.filter(u => !u.banned && e164(u.phone));
-        if (!list.length) { alert('No contacts with a phone number'); return; }
-        const L = [];
-        list.forEach(u => {
-          const nm = (u.full_name || '').trim() || u.email || e164(u.phone);
-          L.push('BEGIN:VCARD', 'VERSION:3.0', 'N:' + vEsc(nm) + ';;;;', 'FN:' + vEsc(nm), 'TEL;TYPE=CELL:' + e164(u.phone));
-          if (u.email) L.push('EMAIL:' + vEsc(u.email));
-          L.push('END:VCARD');
-        });
-        save('carreviews-contacts-' + stamp + '.vcf', L.join('\r\n') + '\r\n', 'text/vcard;charset=utf-8');
-      } else {
+      {
         const cEsc = s => { s = String(s == null ? '' : s); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
         const rows = [['Name', 'Email', 'Phone', 'Calls', 'Reviews', 'Last login', 'Banned']];
         all.forEach(u => rows.push([u.full_name || '', u.email || '', u.phone ? fmtPhone(u.phone) : '', u.n_calls || 0, u.n_reviews || 0, u.last_login ? String(u.last_login).slice(0, 10) : '', u.banned ? 'yes' : '']));
         save('carreviews-users-' + stamp + '.csv', '\uFEFF' + rows.map(r => r.map(cEsc).join(',')).join('\r\n') + '\r\n', 'text/csv;charset=utf-8');
       }
     };
+
+    // v19: public download of ALL company contacts as one VCF file
+    window.downloadCompanyContacts19 = function () {
+      const e164 = p => { const d = String(p || '').replace(/\D/g, ''); if (d.length === 10) return '+1' + d; if (d.length === 11 && d[0] === '1') return '+' + d; return d ? '+' + d : ''; };
+      const vEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
+      const list = (allCompanies || []).filter(c => c.name && e164(c.phone));
+      if (!list.length) { alert('—'); return; }
+      const L = [];
+      list.forEach(c => {
+        const nm = String(c.name).trim();
+        L.push('BEGIN:VCARD', 'VERSION:3.0', 'N:' + vEsc(nm) + ';;;;', 'FN:' + vEsc(nm), 'ORG:' + vEsc(nm), 'TEL;TYPE=WORK,VOICE:' + e164(c.phone));
+        const note = [c.city ? placeLabel(String(c.city).trim()) : '', c.phone_code ? '#' + String(c.phone_code).padStart(2, '0') : ''].filter(Boolean).join(' · ');
+        if (note) L.push('NOTE:' + vEsc(note));
+        if (c.email) L.push('EMAIL:' + vEsc(c.email));
+        L.push('END:VCARD');
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([L.join('\r\n') + '\r\n'], { type: 'text/vcard;charset=utf-8' }));
+      a.download = 'carreviews-companies.vcf'; document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    };
+    function vcfBtnLabel19() {
+      const b = $('vcfAllBtn'); if (!b) return;
+      b.textContent = '⬇ ' + (lang === 'yi' ? 'דאונלאוד אלע קאמפאניס אלס קאנטעקטן (VCF)' : lang === 'he' ? 'הורד את כל החברות כאנשי קשר (VCF)' : 'Download all companies as contacts (VCF)');
+    }
 
     function renderUsers() {
       const box = $('usersPanel');
@@ -897,7 +910,6 @@ function userRevsHtml(uid){
       box.innerHTML = `<div class="row">
           <h4>${ic('users')} ${esc(t_('usersTitle'))} (${list.length})</h4>
           <div class="row" style="gap:6px">
-            <button class="ghost small" style="margin:0" onclick="exportUsers19('vcf')">⬇ VCF</button>
             <button class="ghost small" style="margin:0" onclick="exportUsers19('csv')">⬇ Excel</button>
             <button class="ghost small" style="margin:0" data-actfilter="1">${esc(t_(usersFilter ? 'actAll' : 'actIdleOnly'))}</button>
             <button class="ghost small" style="margin:0" data-usersclose="1">${ic('x')} ${esc(t_('close'))}</button>
@@ -954,6 +966,7 @@ function userRevsHtml(uid){
 
     function renderCompanies() {
       const box = $('companies');
+      vcfBtnLabel19();
       const q = $('search').value.trim().toLowerCase();
       const mode = $('sort').value;
       const ov = c => (stats[c.id] && stats[c.id].overall != null) ? Number(stats[c.id].overall) : 0;
