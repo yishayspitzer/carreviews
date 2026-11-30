@@ -74,6 +74,21 @@
 
   <div id="mainView" class="hidden">
     <div id="bannedBanner" class="banner hidden"></div>
+    <style>
+      .ctrlPanel{display:flex;flex-direction:column;gap:14px;padding:18px}
+      .ctrlPanel .toolbar{display:contents}
+      .ctrlPanel #tCompanies{order:0;margin:0}
+      .ctrlPanel .filters{order:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0}
+      .ctrlPanel .filters > *{height:46px;min-height:46px;box-sizing:border-box;margin:0;width:100%;max-width:none}
+      .ctrlPanel .filters .sw{grid-column:1/-1;position:relative}
+      .ctrlPanel .filters .sw input{height:100%;width:100%;box-sizing:border-box;margin:0}
+      .ctrlPanel .filters button{display:flex;align-items:center;justify-content:center;padding:0 10px;line-height:1.1}
+      .ctrlPanel .btns{order:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;border-top:1px solid rgba(100,116,139,.25);padding-top:14px;margin:0}
+      .ctrlPanel .btns > button{margin:0;width:100%;height:46px;min-height:46px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 10px;line-height:1.1}
+      .ctrlPanel .btns > button.hidden{display:none !important}
+      .ctrlPanel .btns > #addToggle{grid-column:1/-1}
+    </style>
+    <div class="card ctrlPanel">
     <div class="row toolbar">
       <h2 id="tCompanies"></h2>
       <div class="btns">
@@ -84,6 +99,19 @@
         <button id="voiceLink" class="ghost hidden" onclick="location.href='voice.html'" title="טעלעפאן אדמין">📞 טעלעפאן</button>
         <button id="addToggle" class="gold"></button>
       </div>
+    </div>
+    <div class="filters">
+      <div class="sw"><span id="searchIc"></span><input id="search" type="text"></div>
+      <select id="sort">
+        <option value="code"></option>
+        <option value="rating"></option>
+        <option value="count"></option>
+        <option value="new"></option>
+        <option value="name"></option>
+      </select>
+      <button type="button" id="mineBtn" class="ghost mineBtn"></button>
+      <button type="button" id="vcfAllBtn" class="ghost mineBtn" onclick="downloadCompanyContacts19()"></button>
+    </div>
     </div>
 
     <div id="reqPanel" class="card hidden" style="background:#fef3c7;border:1.5px dashed var(--gold)"></div>
@@ -118,25 +146,6 @@
       <button id="saveCompany"></button>
     </div>
 
-    <style>
-      .filters > *{height:46px !important;min-height:46px !important;max-height:46px !important;box-sizing:border-box !important;margin:0 !important;padding-top:0 !important;padding-bottom:0 !important;display:flex;align-items:center;justify-content:center;line-height:1.1}
-      .filters .sw{position:relative}
-      .filters .sw input{height:100% !important;width:100%;box-sizing:border-box;margin:0 !important}
-      .filters select#sort{display:block;justify-content:initial}
-    </style>
-    <div class="filters" style="flex-wrap:wrap;align-items:stretch">
-      <div class="sw" style="flex:2 1 180px;min-width:150px;max-width:none"><span id="searchIc"></span><input id="search" type="text"></div>
-      <select id="sort" style="flex:1 1 110px;width:auto;min-width:100px;max-width:none">
-        <option value="code"></option>
-        <option value="rating"></option>
-        <option value="count"></option>
-        <option value="new"></option>
-        <option value="name"></option>
-      </select>
-      <button type="button" id="mineBtn" class="ghost mineBtn" style="flex:1.2 1 130px;margin:0"></button>
-      <button type="button" id="vcfAllBtn" class="ghost mineBtn" style="flex:1.5 1 160px;margin:0" onclick="downloadCompanyContacts19()"></button>
-    </div>
-
     <div id="bestBox" class="card hidden"></div>
     <div id="companies"></div>
   </div>
@@ -145,7 +154,7 @@
   </div>
 
   <script src="lang.js?v=15"></script>
-  <script src="app.js?v=24"></script>
+  <script src="app.js?v=25"></script>
   <script src="extra.js?v=18"></script>
 </body>
 </html>
