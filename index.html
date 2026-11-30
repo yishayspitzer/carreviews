@@ -75,25 +75,40 @@
   <div id="mainView" class="hidden">
     <div id="bannedBanner" class="banner hidden"></div>
     <style>
-      .ctrlPanel{display:flex;flex-direction:column;gap:12px;padding:16px}
+      /* v27: options panel. Wide screens: sits OUTSIDE the cards column, on the start side of the language (right in Yiddish, left in English). Company cards keep their full width. */
+      .ctrlRail{margin:14px 0}
+      .ctrlPanel{display:flex;flex-direction:column;gap:8px;padding:0 0 14px;margin:0;overflow:hidden}
       .ctrlPanel .toolbar{display:contents}
-      .ctrlPanel #tCompanies{order:0;margin:0 0 2px;font-size:22px}
-      .ctrlPanel .filters{order:1;display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;gap:8px !important;margin:0 !important;padding:0 !important;width:100%}
-      .ctrlPanel .filters > *{flex:none !important;width:100% !important;max-width:none !important;min-width:0 !important;height:44px !important;min-height:44px !important;max-height:44px !important;box-sizing:border-box !important;margin:0 !important;position:static}
-      .ctrlPanel .filters .sw{display:block;position:relative !important}
-      .ctrlPanel .filters .sw input{height:100% !important;width:100% !important;box-sizing:border-box !important;margin:0 !important}
-      .ctrlPanel .filters button{display:flex !important;align-items:center;justify-content:center;padding:0 10px !important;line-height:1.1;white-space:normal;font-size:14px}
-      .ctrlPanel .filters select{display:block !important}
-      .ctrlPanel .btns{order:2;display:flex !important;flex-direction:column;gap:8px;border-top:1px solid rgba(100,116,139,.25);padding-top:12px;margin:0 !important;width:100%}
-      .ctrlPanel .btns > button{margin:0 !important;width:100% !important;max-width:none !important;height:44px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 10px !important;line-height:1.1;font-size:14px}
-      .ctrlPanel .btns > button.hidden{display:none !important}
-      .ctrlPanel .btns > #addToggle{order:-1}
-      @media (min-width:900px){
-        #mainView:not(.hidden){display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:16px;row-gap:0;grid-template-rows:repeat(30,auto);align-items:start}
-        #mainView > *{grid-column:2}
-        #mainView > .ctrlPanel{grid-column:1;grid-row:1 / -1;position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
+      .ctrlPanel #tCompanies{order:0;margin:0;padding:13px 16px;font-size:19px;font-weight:800;color:#fff;background:var(--top);letter-spacing:.2px}
+      .ctrlPanel .filters,.ctrlPanel .btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 14px;padding:0;border:0}
+      .ctrlPanel .filters{order:1;margin-top:6px}
+      .ctrlPanel .btns{order:2}
+      .ctrlPanel .filters::before{content:"";display:none}
+      .ctrlPanel .filters .sw,.ctrlPanel .filters select,.ctrlPanel .filters button,.ctrlPanel .btns > button{box-sizing:border-box;height:44px;min-height:44px;margin:0;min-width:0;max-width:none}
+      .ctrlPanel .filters .sw{flex:3 1 300px;position:relative}
+      .ctrlPanel .filters .sw input{height:100%;width:100%;box-sizing:border-box;margin:0;background:var(--soft);border-color:var(--line)}
+      .ctrlPanel .filters .sw input:focus{background:#fff;border-color:var(--blue)}
+      .ctrlPanel .filters .sw svg{top:50%;transform:translateY(-50%)}
+      .ctrlPanel .filters select{flex:1 1 170px;width:auto;padding-top:0;padding-bottom:0;border-color:var(--line);font-weight:600}
+      .ctrlPanel .filters button,.ctrlPanel .btns > button{flex:1 1 170px;width:auto}
+      .ctrlPanel button.ghost{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--soft);color:var(--navy);border:1.5px solid var(--line2);box-shadow:none;border-radius:10px;padding:0 12px;font-size:14px;font-weight:600;line-height:1.15;white-space:normal;text-align:center}
+      .ctrlPanel button.ghost:hover{background:#fff;border-color:var(--blue);color:var(--blue);filter:none;transform:none;box-shadow:0 2px 8px rgba(37,99,235,.15)}
+      .ctrlPanel #mineBtn.on{background:var(--gold);border-color:var(--gold);color:#1f1300}
+      .ctrlPanel #addToggle{order:99;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;font-size:15px;font-weight:800;box-shadow:0 2px 8px rgba(245,158,11,.35)}
+      @media (min-width:1660px){
+        .ctrlRail{position:sticky;top:70px;height:0;margin:0;z-index:20}
+        .ctrlPanel{position:absolute;top:0;inset-inline-start:-296px;width:280px;max-height:calc(100vh - 84px);overflow:auto}
+        .ctrlPanel .filters,.ctrlPanel .btns{flex-direction:column;flex-wrap:nowrap}
+        .ctrlPanel .filters .sw,.ctrlPanel .filters select,.ctrlPanel .filters button,.ctrlPanel .btns > button{flex:0 0 auto;width:100%}
+        .ctrlPanel .filters .sw{order:0}
+        .ctrlPanel .filters select{order:1}
+        .ctrlPanel .filters::before{display:block;order:2;height:1px;background:var(--line2);margin:4px 0}
+        .ctrlPanel .filters button{order:3}
+        .ctrlPanel button.ghost{justify-content:flex-start;text-align:start}
+        .ctrlPanel #addToggle{margin-top:6px;height:46px}
       }
     </style>
+    <div class="ctrlRail">
     <div class="card ctrlPanel">
     <div class="row toolbar">
       <h2 id="tCompanies"></h2>
@@ -117,6 +132,7 @@
       </select>
       <button type="button" id="mineBtn" class="ghost mineBtn"></button>
       <button type="button" id="vcfAllBtn" class="ghost mineBtn" onclick="downloadCompanyContacts19()"></button>
+    </div>
     </div>
     </div>
 
