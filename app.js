@@ -853,6 +853,38 @@ function userRevsHtml(uid){
         (okUrl ? `<audio class="msgAudio" controls preload="none" src="${esc(m[1])}"></audio>` : '');
     }
 
+    // v19: admin-only download of the users list (VCF contacts / Excel-CSV)
+    window.exportUsers19 = function (kind) {
+      if (!isAdmin) return;
+      const e164 = p => { const d = String(p || '').replace(/\D/g, ''); if (d.length === 10) return '+1' + d; if (d.length === 11 && d[0] === '1') return '+' + d; return d ? '+' + d : ''; };
+      const all = Object.values(userMap);
+      const stamp = new Date().toISOString().slice(0, 10);
+      const save = (name, text, mime) => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type: mime }));
+        a.download = name; document.body.appendChild(a); a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      };
+      if (kind === 'vcf') {
+        const vEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
+        const list = all.filter(u => !u.banned && e164(u.phone));
+        if (!list.length) { alert('No contacts with a phone number'); return; }
+        const L = [];
+        list.forEach(u => {
+          const nm = (u.full_name || '').trim() || u.email || e164(u.phone);
+          L.push('BEGIN:VCARD', 'VERSION:3.0', 'N:' + vEsc(nm) + ';;;;', 'FN:' + vEsc(nm), 'TEL;TYPE=CELL:' + e164(u.phone));
+          if (u.email) L.push('EMAIL:' + vEsc(u.email));
+          L.push('END:VCARD');
+        });
+        save('carreviews-contacts-' + stamp + '.vcf', L.join('\r\n') + '\r\n', 'text/vcard;charset=utf-8');
+      } else {
+        const cEsc = s => { s = String(s == null ? '' : s); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+        const rows = [['Name', 'Email', 'Phone', 'Calls', 'Reviews', 'Last login', 'Banned']];
+        all.forEach(u => rows.push([u.full_name || '', u.email || '', u.phone ? fmtPhone(u.phone) : '', u.n_calls || 0, u.n_reviews || 0, u.last_login ? String(u.last_login).slice(0, 10) : '', u.banned ? 'yes' : '']));
+        save('carreviews-users-' + stamp + '.csv', '\uFEFF' + rows.map(r => r.map(cEsc).join(',')).join('\r\n') + '\r\n', 'text/csv;charset=utf-8');
+      }
+    };
+
     function renderUsers() {
       const box = $('usersPanel');
       box.classList.toggle('hidden', !(isAdmin && usersOpen));
@@ -865,6 +897,8 @@ function userRevsHtml(uid){
       box.innerHTML = `<div class="row">
           <h4>${ic('users')} ${esc(t_('usersTitle'))} (${list.length})</h4>
           <div class="row" style="gap:6px">
+            <button class="ghost small" style="margin:0" onclick="exportUsers19('vcf')">⬇ VCF</button>
+            <button class="ghost small" style="margin:0" onclick="exportUsers19('csv')">⬇ Excel</button>
             <button class="ghost small" style="margin:0" data-actfilter="1">${esc(t_(usersFilter ? 'actAll' : 'actIdleOnly'))}</button>
             <button class="ghost small" style="margin:0" data-usersclose="1">${ic('x')} ${esc(t_('close'))}</button>
           </div>
