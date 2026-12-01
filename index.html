@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="style.css?v=15">
-  <link rel="stylesheet" href="theme35.css?v=35">
+  <link rel="stylesheet" href="theme35.css?v=36">
 </head>
 <body>
   <div id="hotlineBar"></div>
@@ -43,9 +43,11 @@
     </div>
   </div>
 
+  <div id="howModal"><div class="howBox"><button id="howClose" type="button" aria-label="Close">&times;</button><div class="card welcome" id="howBody"></div></div></div>
+
   <div class="topbar">
     <div class="wrap">
-      <div class="tbrand"><div class="mark"><svg class="ic" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M3 17h18v-4l-2-6H5l-2 6z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg></div><span>Car<b>Reviews</b></span></div>
+      <div class="tbrand"><span>Car<b>Reviews</b></span></div>
       <button id="calBtn" type="button"></button>
       <div id="userbar">
         <select id="langSel">
@@ -139,7 +141,8 @@
     </style>
     <div class="ctrlRail">
     <div class="card ctrlPanel">
-    <div class="sbBrand"><div class="mk"><svg class="ic" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M3 17h18v-4l-2-6H5l-2 6z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg></div><div><b>CarReviews</b><small>Car services</small></div></div>
+    <div class="sbBrand"><div><b>Car<i>Reviews</i></b><small>Car services</small></div></div>
+    <div id="topStats" class="hidden"></div>
     <div class="row toolbar">
       <h2 id="tCompanies"></h2>
       <div class="btns">
@@ -148,6 +151,7 @@
         <button id="msgToggle" class="ghost hidden"></button>
         <button id="usersToggle" class="ghost hidden"></button>
         <button id="voiceLink" class="ghost hidden" onclick="location.href='voice.html'" title="טעלעפאן אדמין">📞 טעלעפאן</button>
+        <button id="howBtn" type="button" class="ghost"></button>
         <button id="addToggle" class="gold"></button>
       </div>
     </div>
@@ -208,6 +212,6 @@
   <script>(function(){var m=document.getElementById("mainView"),r=document.documentElement;if(!m||!window.MutationObserver)return;var f=function(){r.classList.toggle("cr-main",!m.classList.contains("hidden"))};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:["class"]});f()})()</script>
   <script src="lang.js?v=15"></script>
   <script src="app.js?v=33"></script>
-  <script src="extra.js?v=35"></script>
+  <script src="extra.js?v=36"></script>
 </body>
 </html>

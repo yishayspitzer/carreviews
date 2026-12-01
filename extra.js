@@ -68,6 +68,8 @@ const v15 = { prices: false, stats: false, voice: false, pq: '', pOpen: null, ev
 function v15Static() {
   v15ForgotStatic();
   v16Best();
+  v36Top();
+  v36Sort();
   if (!$('pricesToggle')) return;
   $('pricesToggle').innerHTML = ic('dollar') + ' ' + esc(t5('prices'));
   $('statsToggle').innerHTML = ic('users') + ' ' + esc(t5('stats'));
@@ -346,4 +348,84 @@ document.addEventListener('click', e => {
   $('search').value = b.dataset.v16co;
   renderCompanies();
   $('companies').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// ---------- v36: side menu = counter (companies + reviews in total) and a "how does it work" button ----------
+function v36Top() {
+  const st = $('topStats'), hb = $('howBtn');
+  if (!st || !hb) return;
+  if (!loggedIn) { st.classList.add('hidden'); v36How(false); return; }
+  const w = WELCOME[lang] || WELCOME.en;
+  hb.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8"/><path d="M12 16.9v.2"/></svg>' + esc(lang === 'yi' ? cleanYi(w.how) : w.how);
+  const list = Array.isArray(allCompanies) ? allCompanies : [];
+  let n = 0;
+  list.forEach(c => { const s = stats && stats[c.id]; n += s ? (Number(s.review_count) || 0) : 0; });
+  st.classList.toggle('hidden', !list.length);
+  st.innerHTML = `<div><b>${list.length}</b><span>${esc(t_('companies'))}</span></div><div><b>${n}</b><span>${esc(t_('reviews'))}</span></div>`;
+  if ($('howModal') && $('howModal').classList.contains('on')) v36How(true);
+}
+function v36How(open) {
+  const m = $('howModal');
+  if (!m) return;
+  if (open) $('howBody').innerHTML = $('welcome') ? $('welcome').innerHTML : '';
+  m.classList.toggle('on', !!open);
+  document.documentElement.classList.toggle('how-open', !!open);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#howBtn')) return v36How(true);
+  if (e.target.closest('#howClose') || e.target.id === 'howModal') v36How(false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') v36How(false); });
+// the counter follows the company list: every time the list is drawn again, count again
+if ($('companies') && window.MutationObserver) new MutationObserver(() => v36Top()).observe($('companies'), { childList: true });
+
+// ---------- v36: wide screens = the "sort by" box opens as a list in the side menu's own look (the real <select id="sort"> stays and keeps doing the work; small screens keep the normal box) ----------
+function v36Sort() {
+  const sel = $('sort');
+  if (!sel) return;
+  let dd = $('sortDD');
+  if (!dd) {
+    dd = document.createElement('div');
+    dd.id = 'sortDD';
+    dd.innerHTML = '<button type="button" id="sortDDBtn" aria-haspopup="listbox" aria-expanded="false"><span></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div id="sortDDList"><div class="in"><div class="bx" role="listbox"></div></div></div>';
+    sel.insertAdjacentElement('afterend', dd);
+    sel.classList.add('dd-on');
+    sel.addEventListener('change', v36Sort);
+  }
+  const cur = sel.options[sel.selectedIndex];
+  dd.querySelector('#sortDDBtn span').textContent = cur ? cur.textContent : '';
+  dd.querySelector('.bx').innerHTML = Array.from(sel.options).map(o =>
+    `<button type="button" role="option" data-v36sort="${esc(o.value)}" aria-selected="${o.selected ? 'true' : 'false'}"${o.selected ? ' class="on"' : ''}>${esc(o.textContent)}</button>`).join('');
+}
+function v36SortOpen(open) {
+  const dd = $('sortDD');
+  if (!dd) return;
+  dd.classList.toggle('open', !!open);
+  $('sortDDBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', e => {
+  const it = e.target.closest('[data-v36sort]');
+  if (it) {
+    const sel = $('sort');
+    sel.value = it.dataset.v36sort;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    v36SortOpen(false);
+    $('sortDDBtn').focus();
+    return;
+  }
+  if (e.target.closest('#sortDDBtn')) return v36SortOpen(!$('sortDD').classList.contains('open'));
+  if (!e.target.closest('#sortDD')) v36SortOpen(false);
+});
+document.addEventListener('keydown', e => {
+  const dd = $('sortDD');
+  if (!dd || !dd.contains(e.target)) return;
+  if (e.key === 'Escape') { v36SortOpen(false); $('sortDDBtn').focus(); return; }
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  e.preventDefault();
+  v36SortOpen(true);
+  const items = Array.from(dd.querySelectorAll('[data-v36sort]'));
+  let i = items.indexOf(document.activeElement);
+  if (i < 0) i = items.findIndex(b => b.classList.contains('on')); else i += e.key === 'ArrowDown' ? 1 : -1;
+  const b = items[Math.max(0, Math.min(items.length - 1, i))];
+  if (b) setTimeout(() => b.focus(), 0);
 });

@@ -151,3 +151,52 @@ html .ctrlPanel #mineBtn.on{background:linear-gradient(135deg,var(--orange),var(
   .tabs{display:grid;grid-template-columns:1fr 1fr}
   .tabs button{justify-content:center;padding:10px 8px;font-size:14px;line-height:1.15}
 }
+
+/* ---- v36: words-only brand; counter + "how does it work" inside the options menu ---- */
+.tbrand{font-size:26px;letter-spacing:-.3px}
+#topStats{order:1;display:flex;gap:8px;margin:6px 14px 0}
+#topStats > div{flex:1 1 0;min-width:0;padding:8px 6px;border-radius:12px;text-align:center;background:var(--soft);border:1px solid var(--line)}
+#topStats b{display:block;font-size:21px;font-weight:800;line-height:1.1;color:var(--navy)}
+#topStats span{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:1000px){
+  html .sbBrand{padding:6px 8px 16px}
+  html .sbBrand b{font-size:25px;letter-spacing:-.3px}
+  html .sbBrand b i{font-style:normal;color:var(--orange)}
+  #topStats{order:-1;margin:4px 0 8px}
+  #topStats > div{padding:10px 6px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+  #topStats b{font-size:24px;color:#fff}
+  #topStats span{color:#cbd5e1;font-weight:500}
+}
+#howModal{position:fixed;inset:0;z-index:90;display:none;padding:22px 12px;overflow:auto;background:rgba(8,20,48,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#howModal.on{display:flex}
+html.how-open{overflow:hidden}
+.howBox{position:relative;width:min(720px,100%);margin:auto}
+.howBox .welcome{margin:0;max-width:none}
+#howClose{position:absolute;top:12px;inset-inline-end:12px;z-index:2;margin:0;width:38px;height:38px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);box-shadow:none}
+#howClose:hover{background:rgba(255,255,255,.32);filter:none;transform:none}
+@media (max-width:640px){
+  .tbrand{font-size:22px}
+}
+
+/* ---- v36: "sort by" opens as a list in the side menu's own look (wide screens only) ---- */
+#sortDD{display:none}
+@media (min-width:1000px){
+  html .ctrlPanel #sort.dd-on{display:none}
+  html .ctrlPanel #sortDD{display:block;width:100%;margin-bottom:6px}
+  html .ctrlPanel #sortDD button{margin:0;width:100%;box-shadow:none;filter:none;transform:none;font-family:inherit;line-height:1.2;cursor:pointer}
+  html .ctrlPanel #sortDD button:focus-visible{outline:2px solid #60a5fa;outline-offset:1px}
+  html .ctrlPanel #sortDDBtn{display:flex;align-items:center;justify-content:space-between;gap:8px;height:44px;min-height:44px;padding:0 13px;border-radius:12px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.18);color:#fff;font-size:15px;font-weight:600;text-align:start;transition:background .15s,border-color .15s}
+  html .ctrlPanel #sortDDBtn:hover,html .ctrlPanel #sortDD.open #sortDDBtn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.36)}
+  #sortDDBtn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #sortDDBtn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.8;transition:transform .22s ease}
+  #sortDD.open #sortDDBtn svg{transform:rotate(180deg)}
+  #sortDDList{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}
+  #sortDD.open #sortDDList{grid-template-rows:1fr}
+  #sortDDList .in{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .22s}
+  #sortDD.open #sortDDList .in{visibility:visible;transition-delay:0s}
+  #sortDDList .bx{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:5px;border-radius:12px;background:rgba(4,14,36,.42);border:1px solid rgba(255,255,255,.12)}
+  html .ctrlPanel #sortDDList .bx button{display:flex;align-items:center;justify-content:space-between;gap:8px;height:38px;min-height:38px;flex:0 0 auto;padding:0 12px;border-radius:9px;background:transparent;border:0;color:#cbd5e1;font-size:14.5px;font-weight:500;text-align:start}
+  html .ctrlPanel #sortDDList .bx button:hover{background:rgba(255,255,255,.1);color:#fff}
+  html .ctrlPanel #sortDDList .bx button.on{background:rgba(249,115,22,.18);color:#fff;font-weight:700}
+  #sortDDList .bx button.on::after{content:'';flex:none;width:6px;height:11px;margin:-3px 5px 0;border:solid var(--orange);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+}
