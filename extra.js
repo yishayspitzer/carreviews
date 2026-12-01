@@ -106,7 +106,7 @@ function v15PriceList() {
   const g = {};
   (pricedAll || []).forEach(r => {
     if (!r.trip_from || !r.trip_to) return;
-    const k = r.trip_from + '|' + r.trip_to + '|' + (r.round_trip ? 1 : 0);
+    const k = routeKey(r) + '|' + (r.round_trip ? 1 : 0);   // v30: by area, both directions
     (g[k] = g[k] || []).push(r);
   });
   const q = v15.pq.trim().toLowerCase();
@@ -120,7 +120,7 @@ function v15PriceList() {
   $('v15plist').innerHTML = !rows.length ? `<p class="meta">${esc(t5('noPricesYet'))}</p>` :
     `<table class="v15t"><tr><th>${esc(t5('route'))}</th><th>${esc(t5('usual'))}</th><th>${esc(t5('lowest'))}</th><th>${esc(t5('highest'))}</th><th>${esc(t5('reports'))}</th></tr>` +
     rows.map(r => {
-      let h = `<tr class="v15route" data-v15route="${esc(r.k)}"><td><b>${esc(placeLabel(r.f))}</b> ${lang === 'yi' ? '←' : '→'} <b>${esc(placeLabel(r.to))}</b>${r.rt ? ` <span class="ustat">${esc(t5('roundT'))}</span>` : ''}</td>
+      let h = `<tr class="v15route" data-v15route="${esc(r.k)}"><td><b>${esc(placeLabel(r.f))}</b> ↔ <b>${esc(placeLabel(r.to))}</b>${r.rt ? ` <span class="ustat">${esc(t5('roundT'))}</span>` : ''}</td>
         <td><b>${money$(r.med)}</b></td><td>${money$(r.min)}</td><td>${money$(r.max)}</td><td>${r.n}</td></tr>`;
       if (v15.pOpen === r.k) {
         const by = {};

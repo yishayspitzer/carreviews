@@ -35,30 +35,32 @@
     const ic = n => `<svg class="ic" viewBox="0 0 24 24">${P[n]}</svg>`;
     const KEY_ICON = { punctuality:'clock', service:'chat', driver_service:'user', cleanliness:'drop', driving:'shield' };
 
+    // v30: areas instead of every place by itself. A new review keeps only the area.
     const PLACES = [
-      ['Williamsburg','וויליאמסבורג'], ['Boro Park','בארא פארק'], ['Crown Heights','קראון הייטס'],
-      ['Flatbush','פלעטבוש'], ['Midwood','מידוואד'], ['Kensington','קענסינגטאן'],
-      ['Kiryas Joel','קרית יואל'], ['Monsey','מאנסי'], ['Spring Valley','ספרינג וואלי'],
-      ['Monroe','מאנרא'], ['New Square','סקווירא'], ['Lakewood','לעיקוואוד'],
-      ['Passaic','פאסעיק'], ['Teaneck','טינעק'], ['Five Towns','פייוו טאונס'],
-      ['Far Rockaway','פאר ראקאוועי'], ['Kew Gardens Hills','קיו גארדענס הילס'],
-      ['Manhattan','מאנהעטען'], ['Staten Island','סטעטן איילענד'], ['Montreal','מאנטריאל'],
-      ['Swan Lake','סוואן לעיק'], ['Woodridge','וואודרידזש'], ['Monticello','מאנטיסעלאו'],
-      ['Liberty','ליבערטי'], ['Loch Sheldrake','לאק שעלדרעיק'], ['Kiamesha Lake','קיאמישא לעיק'],
-      ['Fallsburg','פאלסבורג'], ['South Fallsburg','סאוט פאלסבורג'], ['Hurleyville','הערליוויל'],
-      ['Parksville','פארקסוויל'], ['Spring Glen','ספרינג גלען'], ['Ellenville','עלענוויל'],
-      ['Kerhonkson','קערהאנקסאן'], ['Napanoch','נאפאנאטש'], ['Mountaindale','מאונטיינדייל'],
-      ['Rock Hill','ראק היל'], ['Bloomingburg','בלומינגבורג'],
-      ['Highland Mills','הייעלאנד מילס'], ['Woodbury','וואדבערי'], ['Blooming Grove','בלומינג גראוו'],
-      ['Chester','טשעסטער'], ['Middletown','מידלטאון'], ['Goshen','גאשען'],
-      ['Kaser','קעיסער'], ['Wesley Hills','וועסלי הילס'], ['New City','ניו סיטי'],
-      ['Airmont','עירמאנט'], ['Suffern','סאפערן'], ['Pomona','פאמאנא'], ['Nanuet','נעניועט'],
-      ['Nyack','נייאק'], ['Viola','וויאלא'], ['Chestnut Ridge','טשעסטנאט רידזש'],
-      ['JFK Airport','JFK עירפארט'], ['LaGuardia Airport','לאגווארדיע עירפארט'], ['Newark Airport','נוארק עירפארט'],
-      ['Stewart Airport','סטוארט עירפארט'], ['Westchester Airport','וועסטטשעסטער עירפארט'], ['Teterboro Airport','טעטערבארא עירפארט'],
-      ['Philadelphia','פילאדעלפיע']
+      ['Williamsburg','וויליאמסבורג'], ['Boro Park','בארא פארק'], ['Flatbush','פלעטבוש'], ['Crown Heights','קראון הייטס'],
+      ['Monsey','מאנסי'], ['New Square','סקווירא'],
+      ['Kiryas Joel','קרית יואל'],
+      ['Monticello','מאנטיסעלאו'], ['Fallsburg','פאלסבורג'], ['Liberty','ליבערטי'], ['Ellenville','עלענוויל'], ['Bloomingburg','בלומינגבורג'],
+      ['Lakewood','לעיקוואוד'], ['Passaic','פאסעיק'], ['Teaneck','טינעק'],
+      ['Five Towns','פייוו טאונס'], ['Kew Gardens Hills','קיו גארדענס הילס'], ['Manhattan','מאנהעטען'], ['Staten Island','סטעטן איילענד'],
+      ['JFK Airport','JFK עירפארט'], ['LaGuardia Airport','לאגווארדיע עירפארט'], ['Newark Airport','נוארק עירפארט'], ['Stewart Airport','סטוארט עירפארט'], ['Westchester Airport','וועסטטשעסטער עירפארט'], ['Teterboro Airport','טעטערבארא עירפארט'],
+      ['Montreal','מאנטריאל'], ['Philadelphia','פילאדעלפיע']
     ];
-    const placeLabel = v => {
+    // v30: older reviews hold the exact place; it is shown and compared as its area
+    const AREA_OF = {
+      'Kensington':'Boro Park',
+      'Midwood':'Flatbush',
+      'Spring Valley':'Monsey', 'Kaser':'Monsey', 'Wesley Hills':'Monsey', 'Airmont':'Monsey', 'Viola':'Monsey', 'Chestnut Ridge':'Monsey', 'Pomona':'Monsey', 'New City':'Monsey', 'Suffern':'Monsey', 'Nanuet':'Monsey', 'Nyack':'Monsey',
+      'Monroe':'Kiryas Joel', 'Highland Mills':'Kiryas Joel', 'Woodbury':'Kiryas Joel', 'Blooming Grove':'Kiryas Joel', 'Chester':'Kiryas Joel', 'Middletown':'Kiryas Joel', 'Goshen':'Kiryas Joel',
+      'Kiamesha Lake':'Monticello', 'Rock Hill':'Monticello',
+      'South Fallsburg':'Fallsburg', 'Woodridge':'Fallsburg', 'Mountaindale':'Fallsburg', 'Hurleyville':'Fallsburg', 'Loch Sheldrake':'Fallsburg',
+      'Swan Lake':'Liberty', 'Parksville':'Liberty',
+      'Napanoch':'Ellenville', 'Kerhonkson':'Ellenville', 'Spring Glen':'Ellenville',
+      'Far Rockaway':'Five Towns',
+    };
+    const areaOf = v => (v && Object.prototype.hasOwnProperty.call(AREA_OF, v)) ? AREA_OF[v] : v;
+    const placeLabel = v0 => {
+      const v = areaOf(v0);   // v30
       if (lang !== 'yi') return v;
       const p = PLACES.find(x => x[0] === v);
       return p ? cleanYi(p[1]) : v;
@@ -74,13 +76,14 @@
       const { data } = await sb.from('reviews').select('trip_from,trip_to,created_at')
         .eq('user_id', myUid).order('created_at', { ascending: false }).limit(40);
       const out = [];
-      (data || []).forEach(r => [r.trip_from, r.trip_to].forEach(p => {
+      (data || []).forEach(r => [r.trip_from, r.trip_to].map(areaOf).forEach(p => {
         if (p && !out.includes(p) && out.length < 5) out.push(p);
       }));
       recentPlaces = out;
     }
 
     function placeSelect(id, val, label) {
+      val = areaOf(val);   // v30: an older exact place opens as its area
       const inList = PLACES.some(p => p[0] === val);
       const sel = val ? (inList ? val : '__other') : '';
       const rec = (id === 'revFrom' || id === 'revTo') ? recentPlaces : [];
@@ -1106,6 +1109,9 @@ function userRevsHtml(uid){
       ? `<div class="showmore"><button class="ghost" data-more="1">${esc(t_('showMore'))} (${total - showN})</button></div>` : '';
     const routeName = r => (r.trip_from || r.trip_to)
       ? `${placeLabel(r.trip_from || '?')} → ${placeLabel(r.trip_to || '?')}` : t_('routeUnknown');
+    // v30: a route = two areas; both directions count as the same route
+    const routeKey = r => [areaOf(r.trip_from), areaOf(r.trip_to)].sort().join('|');
+    const routePair = r => routeKey(r).split('|').map(placeLabel).join(' ↔ ');
 
     function catRowHtml(k) {
       if (k === 'punctuality') {
@@ -1130,7 +1136,8 @@ function userRevsHtml(uid){
       const f = readPlace('revFrom'), to = readPlace('revTo');
       const round = $('revRound') ? $('revRound').checked : false;
       if (!f || !to) { el.classList.add('hidden'); return; }
-      const same = pricedAll.filter(r => r.trip_from === f && r.trip_to === to && !!r.round_trip === round);
+      const rk = routeKey({ trip_from: f, trip_to: to });   // v30: by area, both directions
+      const same = pricedAll.filter(r => routeKey(r) === rk && !!r.round_trip === round);
       const here = same.filter(r => r.company_id === openId).map(r => Number(r.price_paid));
       const all = same.map(r => Number(r.price_paid));
       if (!all.length) { el.classList.add('hidden'); return; }
@@ -1326,14 +1333,14 @@ function userRevsHtml(uid){
           return;
         }
         const groups = {};
-        priced.forEach(r => { const k = r.trip_from + '|' + r.trip_to; (groups[k] = groups[k] || []).push(r); });
+        priced.forEach(r => { const k = routeKey(r); (groups[k] = groups[k] || []).push(r); });
         const gl = Object.values(groups).sort((a, b) => b.length - a.length);
         const cards = gl.map(arr => {
           const ps = arr.map(r => Number(r.price_paid));
           const avg = ps.reduce((a, b) => a + b, 0) / ps.length;
           const mn = Math.min(...ps), mx = Math.max(...ps);
           return `<div class="rt">
-            <div class="rt-route">${ic('pin')} ${esc(routeName(arr[0]))}</div>
+            <div class="rt-route">${ic('pin')} ${esc(routePair(arr[0]))}</div>
             <div class="rt-price">${esc(money(Math.round(avg)))}</div>
             <div class="rt-sub">${arr.length > 1 ? `${esc(t_('avg'))} · ${esc(money(mn))}–${esc(money(mx))} · ` : ''}${arr.length} ${esc(t_('reportsWord'))}</div>
           </div>`;
