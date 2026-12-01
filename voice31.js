@@ -14,7 +14,7 @@ const SUS31 = {
   PAIR_N: 4, PAIR_DAYS: 30,                   // one person: 4+ reviews on the same company inside 30 days
   ONE_N: 3,                                   // a person with 3+ reviews, all of them on one company
   PRICE_MIN: 3, PRICE_LO: 0.5, PRICE_HI: 2,   // 3+ other prices on the route; under half / over double their median
-  BURST_N: 3, BURST_H: 24,                    // same as the mark on the website: 3+ by one person within 24h of this review
+  BURST_N: 4, BURST_H: 24, FAN_N: 3, FAN_OTHERS: 2, FAN_GAP: 1.5,  // FAN: 3+ reviews on one company, average 1.5+ stars away from 2+ other people on it. BURST: 4+ in 24h;                    // same as the mark on the website: 3+ by one person within 24h of this review
   CLUSTER_N: 4, CLUSTER_H: 48,                // same as the mark on the website: 4+ on one company within 48h of this review
   DUPE_LEN: 15,                               // same text (15+ letters) as another review
   LOW_MIN: 3                                  // weak: 3+ ratings given, all of them 1, and "not recommended"
@@ -24,8 +24,9 @@ const SUS31 = {
 const RULES31 = [
   ['cophone', true, 3, 'נומער פון א קאמפאני'],
   ['dupe',    true, 3, 'דער זעלבער טעקסט'],
-  ['pair',    true, 2, 'פיל רעוויוס אויף איין קאמפאני'],
-  ['oneco',   true, 2, 'שרייבט נאר אויף איין קאמפאני'],
+  ['pair',    false, 2, 'פיל רעוויוס אויף איין קאמפאני'],
+  ['oneco',   false, 2, 'שרייבט נאר אויף איין קאמפאני'],
+  ['contrast', true, 3, 'אנדערש ווי אלע אנדערע אויף דער קאמפאני'],
   ['burst',   true, 2, 'פיל רעוויוס אין איין טאג'],
   ['price',   true, 2, 'אומגעווענליכער פרייז'],
   ['cluster', true, 1, 'פיל אויף א קאמפאני אין 2 טעג'],
@@ -152,6 +153,10 @@ function susCompute31(){
     if (tx.length >= S.DUPE_LEN) nText[tx] = (nText[tx] || 0) + 1;
     if (priced(r) && live(r)) push(prices, route(r), Number(r.price_paid));
   });
+  const avgR = r => { const v = [r.punctuality, r.service, r.cleanliness, r.driving, r.driver_service].filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const coWho = {};   // company -> person -> that person's review averages (only reviews that are live)
+  raw.revs.forEach(r => { if (!live(r)) return; const a = avgR(r); if (a == null) return; const m = (coWho[r.company_id] = coWho[r.company_id] || {}); (m[who(r)] = m[who(r)] || []).push(a); });
   const num = (x, y) => x - y;
   [byWho, byCo, byPair, prices].forEach(m => Object.keys(m).forEach(k => m[k].sort(num)));
 
@@ -172,6 +177,15 @@ function susCompute31(){
 
     const nWho = byWho[w].length;
     if (nWho >= S.ONE_N && cosOf[w].size === 1) add('oneco', `אלע ${nWho} רעוויוס פון דעם מענטש זענען אויף דער איינער קאמפאני`);
+
+    const nPair = (byPair[w + '|' + r.company_id] || []).length, mc = coWho[r.company_id] || {};
+    if (nPair >= S.FAN_N && mc[w]) {
+      const others = Object.keys(mc).filter(k => k !== w).map(k => mean(mc[k]));
+      if (others.length >= S.FAN_OTHERS) {
+        const my = mean(mc[w]), ot = mean(others);
+        if (Math.abs(my - ot) >= S.FAN_GAP) add('contrast', `דער דורכשניט פון דעם מענטש אויף דער קאמפאני איז ${my.toFixed(1)} (${nPair} רעוויוס), פון ${others.length} אנדערע מענטשן ${ot.toFixed(1)}`);
+      }
+    }
 
     const bn = susNear31(byWho[w], t0, S.BURST_H * H);
     if (bn >= S.BURST_N) add('burst', `${bn} רעוויוס פון דעם מענטש בתוך ${S.BURST_H} שעה פון דעם רעוויו`);
