@@ -1,0 +1,153 @@
+/* CarReviews theme v35: the colors of the logo (deep navy + orange). Loaded after style.css.
+   To go back to the old look: remove the theme35.css line from index.html. */
+:root{
+  --navy:#0c2454; --navy2:#16357a; --blue:#1d4ed8; --teal:#0e7490;
+  --orange:#f97316; --orange2:#ea580c;
+  --bg:#eef2f9; --line:#dbe3ef; --line2:#e7ecf4; --soft:#f4f7fc; --text:#0f1b33; --muted:#526079;
+  --shadow:0 1px 2px rgba(12,36,84,.05),0 10px 30px rgba(12,36,84,.08);
+  --top:linear-gradient(120deg,#0a1d45 0%,#14357a 55%,#1d4ed8 100%);
+}
+html{background:#eef2f9}
+body{color:var(--text);background:
+  radial-gradient(1100px 520px at 100% -8%,rgba(29,78,216,.14),transparent 62%),
+  radial-gradient(900px 460px at 0% 0%,rgba(249,115,22,.11),transparent 60%),
+  linear-gradient(180deg,#f4f7fd 0%,#e9eef8 100%);background-attachment:fixed}
+h2{font-weight:800;letter-spacing:-.2px}
+a.tel{color:var(--blue);border-bottom-color:var(--blue)}
+
+/* ---- top ---- */
+#hotlineBar{background:#081632;color:#d5e1f7;font-weight:600;font-size:14px;padding:7px 12px}
+#hotlineBar a{display:inline-block;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;border-radius:999px;padding:2px 13px;font-weight:800;margin-inline-start:8px;box-shadow:0 2px 8px rgba(234,88,12,.45)}
+#hotlineBar a:hover{text-decoration:none;filter:brightness(1.08)}
+.topbar{background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);color:var(--navy);box-shadow:0 1px 0 var(--line),0 6px 22px rgba(12,36,84,.07)}
+.topbar .wrap{padding-top:9px;padding-bottom:9px}
+.tbrand{font-size:21px;color:var(--navy)}
+.tbrand .mark{color:#fff;background:linear-gradient(135deg,var(--blue),var(--navy));box-shadow:0 4px 12px rgba(29,78,216,.35)}
+.tbrand span b{color:var(--orange)}
+#calBtn{background:var(--soft);color:var(--navy);border:1.5px solid var(--line);box-shadow:none;font-weight:600}
+#calBtn:hover{background:#fff;border-color:#b9c8e6;filter:none;transform:none}
+.topbar #langSel{background:var(--soft);border:1.5px solid var(--line);color:var(--navy);padding:7px 10px}
+#userbar{color:var(--navy)}
+#userbar .em{opacity:1}
+#logoutBtn{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
+#logoutBtn:hover{border-color:var(--orange);color:var(--orange2);filter:none;transform:none}
+
+/* ---- logo card ---- */
+.hero{margin:18px auto 8px}
+.logoCard{position:relative;overflow:hidden;border:1px solid var(--line);border-top:0;border-radius:22px;padding:10px 18px 6px;background:linear-gradient(180deg,#fff,#fbfcff)}
+.logoCard::before{content:'';position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--navy),var(--blue) 45%,var(--orange))}
+.logoBox img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 97.5%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 97.5%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%);mask-composite:intersect}
+
+/* ---- cards, buttons, fields ---- */
+.card{border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+button{border-radius:12px;background:linear-gradient(135deg,var(--navy2),var(--blue));box-shadow:0 2px 8px rgba(29,78,216,.2)}
+button.link{background:none;box-shadow:none}
+button.gold{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;box-shadow:0 4px 12px rgba(234,88,12,.3)}
+button.green{background:linear-gradient(135deg,#22a455,#15803d)}
+button.danger{background:linear-gradient(135deg,#ef4444,#dc2626)}
+button.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
+button.ghost:hover{background:var(--soft);border-color:#b9c8e6}
+input,textarea,select{border:1.5px solid #cfd8e6;border-radius:12px}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+.pricewrap,.rtcheck,.datebtn{border-color:#cfd8e6;border-radius:12px}
+.pwwrap button{background:var(--soft);color:var(--navy);box-shadow:none;border-radius:9px}
+.optcard{border:1.5px solid #cfd8e6;background:#fff;color:var(--text);box-shadow:none}
+.optbox{border:1.5px dashed #c3cede;border-radius:14px}
+.field{border-color:var(--line);border-radius:14px}
+.datebtn{background:#fff;color:#64748b;box-shadow:none}
+.calNav{background:rgba(255,255,255,.2);box-shadow:none}
+
+/* ---- log in ---- */
+#authView .box.card{position:relative;overflow:hidden;border-radius:22px;padding:28px 24px 22px;box-shadow:0 2px 4px rgba(12,36,84,.05),0 22px 54px rgba(12,36,84,.13)}
+#authView .box.card::before{content:'';position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--navy),var(--blue) 45%,var(--orange))}
+#authBtn{border-radius:14px;font-size:16px}
+
+/* ---- welcome letter ---- */
+.welcome{border-radius:24px;box-shadow:0 2px 4px rgba(12,36,84,.05),0 24px 60px rgba(12,36,84,.14)}
+.wHead{position:relative;overflow:hidden;padding:30px 24px 26px}
+.wHead::before{content:'';position:absolute;inset-block-end:-150px;inset-inline-end:-70px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.4),transparent 66%)}
+.wHead h3{position:relative}
+.wHead h3::after{width:70px;height:4px;background:linear-gradient(90deg,var(--orange),#fdba74)}
+.wBlock h5::before{background:linear-gradient(180deg,var(--orange),var(--orange2))}
+.wSteps li{background:var(--soft);border-color:var(--line2);border-radius:14px}
+.wSteps li::before{background:linear-gradient(135deg,var(--blue),var(--navy))}
+.wPriv{border-radius:14px}
+.wPriv.wPhone{background:var(--soft);border-color:var(--line2)}
+.wAsk{border-top-color:var(--orange);border-radius:16px}
+
+/* ---- company card ---- */
+.card.co{border-inline-start:5px solid var(--blue);padding:16px 20px;transition:box-shadow .2s}
+.card.co:hover{box-shadow:0 2px 4px rgba(12,36,84,.06),0 16px 40px rgba(12,36,84,.14)}
+.clogo{border:1px solid var(--line);border-radius:14px}
+.cname{font-weight:800;letter-spacing:-.1px}
+.codeBadge{background:#fff3e6;color:var(--orange2);border:1px solid #fed7aa;border-radius:999px;padding:1px 11px;font-size:13.5px;font-weight:800;letter-spacing:.5px}
+.score{border:1px solid var(--line);border-radius:16px;padding:8px 16px;background:linear-gradient(180deg,#fff,#f5f8ff);box-shadow:none}
+.score .big{font-size:30px}
+.callbtn{background:linear-gradient(135deg,#22a455,#15803d);box-shadow:0 4px 12px rgba(22,163,74,.32);padding:10px 18px}
+.tabs{margin-top:14px}
+.tabs button{border-width:1.5px;border-radius:12px;padding:9px 15px;font-size:14.5px;background:#fff;background:color-mix(in srgb,var(--c) 7%,#fff);border-color:var(--c);border-color:color-mix(in srgb,var(--c) 30%,#fff);box-shadow:none}
+.tabs button:not(.on):hover{filter:none;transform:none;background:color-mix(in srgb,var(--c) 15%,#fff)}
+.tabs button.on{background:var(--c);border-color:var(--c);color:#fff}
+.tabs button[data-open]{--c:#1d4ed8}
+.tabs button[data-write]{--c:#ea580c}
+.tabs button[data-write]:not(.on){background:linear-gradient(135deg,var(--orange),var(--orange2));border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(234,88,12,.28)}
+.tabs button[data-write]:not(.on):hover{background:linear-gradient(135deg,var(--orange),var(--orange2));filter:brightness(1.07)}
+.more{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);gap:6px}
+.more button{font-size:13px;padding:6px 13px;border-radius:999px;border-width:1px;font-weight:600;background:transparent;box-shadow:none}
+.more button[data-sendlogo],.more button[data-edco]{--c:#526079}
+.more button.gold{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.more button.danger{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+
+/* ---- inside a company ---- */
+.detail{border-top:1px solid var(--line2)}
+.sect{border:1px solid var(--line2);border-radius:16px}
+.sect.ride{background:#f1f6ff;border-color:#d6e3fb}
+.detail .sect > .cols > div{border:1px solid var(--line2);border-radius:14px}
+.bar .track{background:#e3e9f3;height:12px;border-radius:999px}
+.bar .fill{border-radius:999px}
+.rev{border:1px solid var(--line);border-radius:14px}
+.badge{border-radius:10px}
+.price{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:9px}
+.rt{border:1px solid #d6e3fb;border-radius:16px;box-shadow:0 2px 10px rgba(12,36,84,.05)}
+.rt-price{color:var(--blue)}
+.chip{border-width:1.5px;border-radius:999px}
+.ridebox{border-width:1px;border-radius:12px}
+#toast{border-radius:14px}
+.calBox{border-radius:22px}
+#ver{color:#7b88a1}
+
+/* ---- side menu (wide screens) ---- */
+@media (min-width:1000px){
+  html.cr-main body{padding-inline-start:264px}
+  html.cr-main .topbar .tbrand{display:none}
+  html .card.ctrlPanel{background:radial-gradient(420px 280px at 50% 106%,rgba(249,115,22,.24),transparent 70%),linear-gradient(180deg,#0a1d45 0%,#102a63 62%,#14357a 100%);box-shadow:0 0 34px rgba(8,22,50,.22)}
+  html .sbBrand .mk{background:linear-gradient(135deg,var(--orange),var(--orange2));box-shadow:0 6px 16px rgba(234,88,12,.42)}
+  html .ctrlPanel button.ghost{position:relative;background:transparent;border:0;box-shadow:none}
+  html .ctrlPanel button.ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+  html .ctrlPanel button.ghost:hover::before{content:'';position:absolute;inset-block:10px;inset-inline-start:0;width:3px;border-radius:3px;background:var(--orange)}
+  html .ctrlPanel #addToggle{box-shadow:0 6px 18px rgba(234,88,12,.4)}
+}
+
+html .ctrlPanel #mineBtn.on{background:linear-gradient(135deg,var(--orange),var(--orange2));border-color:transparent;color:#fff;font-weight:700}
+#reqPanel{background:#fffaf0 !important;border:1.5px dashed #fdba74 !important}
+
+/* ---- small screens ---- */
+@media (max-width:999px){
+  html .ctrlPanel .filters button,html .ctrlPanel .btns > button{flex:1 1 140px}
+  html .ctrlPanel #addToggle{flex:1 1 100%}
+}
+@media (max-width:640px){
+  .topbar .wrap{gap:8px 10px;padding-top:8px;padding-bottom:8px}
+  .tbrand{font-size:18px;gap:8px}
+  .tbrand .mark{width:34px;height:34px;border-radius:10px}
+  #userbar{gap:8px;font-size:13px;flex-wrap:nowrap}
+  #userbar .em{display:none}
+  .topbar #langSel{padding:6px 8px;font-size:13px}
+  #logoutBtn{padding:6px 11px;font-size:13px}
+  #calBtn{order:3;flex:1 1 100%;justify-content:center;font-size:13.5px;padding:6px 10px}
+  .card.co{padding:14px}
+  .hero{margin-top:12px}
+  .scoreCol{flex:1 1 100%}
+  .tabs{display:grid;grid-template-columns:1fr 1fr}
+  .tabs button{justify-content:center;padding:10px 8px;font-size:14px;line-height:1.15}
+}

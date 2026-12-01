@@ -303,10 +303,7 @@ $('npSave').onclick = async () => {
   if (typeof toast === 'function') toast(tF('pwDone')); else alert(tF('pwDone'));
 };
 
-v15Static();
-
-
-// ---------- v16: the 3 best companies of the last 30 days (everyone who is logged in) ----------
+// v35: these three must exist before v15Static() runs (it calls v16Best)
 const L16 = {
   en: { t: 'The best of the month', sub: 'Last 30 days · at least 3 reviews', rv: 'reviews', none: 'Not enough reviews from the last 30 days yet' },
   yi: { t: 'די בעסטע פונעם חודש', sub: 'די לעצטע 30 טעג · כאטש 3 רעוויוס', rv: 'רעוויוס', none: 'נאך נישט גענוג רעוויוס פון די לעצטע 30 טעג' },
@@ -315,6 +312,11 @@ const L16 = {
 };
 const t16 = k => { const v = (L16[lang] && L16[lang][k]) || L16.en[k]; return lang === 'yi' ? cleanYi(v) : v; };
 const v16b = { list: null, at: 0, busy: false };
+
+v15Static();
+
+
+// ---------- v16: the 3 best companies of the last 30 days (everyone who is logged in) ----------
 async function v16Best() {
   const box = $('bestBox');
   if (!box) return;
