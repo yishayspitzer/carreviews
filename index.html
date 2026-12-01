@@ -107,21 +107,38 @@
       .ctrlPanel button.ghost:hover{background:#fff;border-color:var(--blue);color:var(--blue);filter:none;transform:none;box-shadow:0 2px 8px rgba(37,99,235,.15)}
       .ctrlPanel #mineBtn.on{background:var(--gold);border-color:var(--gold);color:#1f1300}
       .ctrlPanel #addToggle{order:99;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;font-size:15px;font-weight:800;box-shadow:0 2px 8px rgba(245,158,11,.35)}
-      @media (min-width:1660px){
-        .ctrlRail{position:sticky;top:70px;height:0;margin:0;z-index:20}
-        .ctrlPanel{position:absolute;top:0;inset-inline-start:-296px;width:280px;max-height:calc(100vh - 84px);overflow:auto}
-        .ctrlPanel .filters,.ctrlPanel .btns{flex-direction:column;flex-wrap:nowrap}
+      .sbBrand{display:none}
+      /* v34: wide screens = full-height side menu (like the phone admin page): brand on top, all options one under the other, "add company" at the bottom. New options: just add a button inside .btns or .filters. */
+      @media (min-width:1000px){
+        body:has(#mainView:not(.hidden)), html.cr-in body{padding-inline-start:264px}
+        .ctrlRail{position:fixed;top:0;bottom:0;inset-inline-start:0;width:264px;height:auto;margin:0;z-index:70}
+        .card.ctrlPanel{position:static;width:auto;height:100%;max-height:none;border-radius:0;border:0;box-shadow:none;margin:0;padding:18px 14px 16px;gap:6px;overflow-x:hidden;overflow-y:auto;color:#fff;background:linear-gradient(180deg,#0b1f3a,#122c52)}
+        .sbBrand{display:flex;align-items:center;gap:12px;padding:2px 6px 14px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.14);order:-1}
+        .sbBrand .mk{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#0891b2);display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+        .sbBrand b{display:block;font-size:18px;font-weight:800;color:#fff;line-height:1.1}
+        .sbBrand small{display:block;font-size:12px;color:#94a3b8;margin-top:2px}
+        .ctrlPanel #tCompanies{background:transparent;padding:10px 8px 4px;font-size:12px;font-weight:700;color:#94a3b8;letter-spacing:.5px}
+        .ctrlPanel .filters,.ctrlPanel .btns{flex-direction:column;flex-wrap:nowrap;margin:0;gap:4px}
+        .ctrlPanel .filters{margin-top:0}
+        .ctrlPanel .btns{flex:1 1 auto}
         .ctrlPanel .filters .sw,.ctrlPanel .filters select,.ctrlPanel .filters button,.ctrlPanel .btns > button{flex:0 0 auto;width:100%}
-        .ctrlPanel .filters .sw{order:0}
-        .ctrlPanel .filters select{order:1}
-        .ctrlPanel .filters::before{display:block;order:2;height:1px;background:var(--line2);margin:4px 0}
-        .ctrlPanel .filters button{order:3}
-        .ctrlPanel button.ghost{justify-content:flex-start;text-align:start}
-        .ctrlPanel #addToggle{margin-top:6px;height:46px}
+        .ctrlPanel .filters .sw input{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.18);color:#fff}
+        .ctrlPanel .filters .sw input::placeholder{color:#94a3b8}
+        .ctrlPanel .filters .sw input:focus{background:rgba(255,255,255,.16);border-color:#60a5fa;color:#fff}
+        .ctrlPanel .filters .sw svg{color:#94a3b8;stroke:currentColor}
+        .ctrlPanel .filters select{background-color:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.18);color:#fff;margin-bottom:6px}
+        .ctrlPanel .filters select option{color:#0f172a;background:#fff}
+        .ctrlPanel .filters::before{display:none}
+        .ctrlPanel button.ghost{justify-content:flex-start;text-align:start;gap:11px;background:transparent;border:0;color:#cbd5e1;font-size:15px;font-weight:500;padding:0 12px;border-radius:10px;height:44px;min-height:44px}
+        .ctrlPanel button.ghost svg{flex:none;stroke:currentColor}
+        .ctrlPanel button.ghost:hover{background:rgba(255,255,255,.1);color:#fff;border:0;box-shadow:none}
+        .ctrlPanel #mineBtn.on{background:rgba(245,158,11,.95);color:#1f1300;font-weight:700}
+        .ctrlPanel #addToggle{margin-top:auto;height:46px;justify-content:center;border-radius:12px}
       }
     </style>
     <div class="ctrlRail">
     <div class="card ctrlPanel">
+    <div class="sbBrand"><div class="mk"><svg class="ic" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M3 17h18v-4l-2-6H5l-2 6z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg></div><div><b>CarReviews</b><small>Car services</small></div></div>
     <div class="row toolbar">
       <h2 id="tCompanies"></h2>
       <div class="btns">
