@@ -947,7 +947,7 @@ function userRevsHtml(uid){
         sb.from('company_stats').select('*'),
         sb.from('company_recommend').select('*'),
         sb.from('reviews_public').select('company_id,price_paid,comment,trip_from,trip_to,approved,round_trip,is_mine'),
-        loadUsers(), loadSuggestions(), loadRequests(), loadMessages(), loadPermReqs(), loadReviewAdmin(), loadRecentPlaces()
+        loadUsers(), loadSuggestions(), loadRequests(), loadMessages(), loadPermReqs(), loadReviewAdmin(), loadRecentPlaces(), loadMyReq()
       ]);
       if (cRes.error) { box.innerHTML = '<div class="card">' + esc(t_('error')) + ': ' + esc(cRes.error.message) + '</div>'; return; }
       allCompanies = cRes.data;
@@ -965,6 +965,7 @@ function userRevsHtml(uid){
       renderUsers();
       renderRequests();
       renderCompanies();
+      document.documentElement.classList.remove('cr-in');   // v33: companies are ready, drop the loading skeleton
     }
 
     function renderCompanies() {
@@ -1872,12 +1873,11 @@ function userRevsHtml(uid){
         setTimeout(() => { sb.rpc('cr_log_login', { p_source: 'web' }).then(() => {}, () => {}); }, 0);
         $('authView').classList.add('hidden');
         $('mainView').classList.remove('hidden');
-        await checkAdmin();
-        await checkBanned();
-        await loadMyReq();
+        await Promise.all([checkAdmin(), checkBanned()]);   // v33: both questions at the same time
         applyStaticText();
         loadCompanies();
       } else {
+        document.documentElement.classList.remove('cr-in');
         myUid = null; myEmail = ''; myPhone = ''; loggedIn = false; isAdmin = false; isBanned = false; canReview = false; myReqPending = false; usersOpen = false;
         document.title = 'CarReviews';
         $('authView').classList.remove('hidden');

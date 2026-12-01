@@ -5,6 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CarReviews</title>
+  <link rel="preconnect" href="https://qejwhjngfyjdghlfbddv.supabase.co" crossorigin>
+  <style>
+    /* v33: if this browser already has a login, skip the login screen and show a loading skeleton until the companies are ready */
+    #bootSkel{display:none;max-width:1008px;margin:14px auto;padding:0 12px}
+    #bootSkel .bsk{height:96px;border-radius:14px;margin-bottom:12px;background:linear-gradient(90deg,#e6eaf0 25%,#f3f5f8 50%,#e6eaf0 75%);background-size:200% 100%;animation:bskAnim 1.2s linear infinite}
+    @keyframes bskAnim{to{background-position:-200% 0}}
+    html.cr-in #bootSkel{display:block}
+    html.cr-in #authView,html.cr-in #mainView{display:none !important}
+  </style>
+  <script>try{if(!/type=recovery/.test(location.hash+location.search)&&localStorage.getItem("sb-qejwhjngfyjdghlfbddv-auth-token")){document.documentElement.classList.add("cr-in");setTimeout(function(){document.documentElement.classList.remove("cr-in")},9000)}}catch(e){}</script>
   <link rel="icon" id="favicon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -50,6 +60,8 @@
 
   <div class="wrap">
   <div class="hero"><div class="logoCard"><div class="logoBox"><img src="logo.png" alt="CarReviews"></div></div></div>
+
+  <div id="bootSkel" aria-hidden="true"><div class="bsk"></div><div class="bsk"></div><div class="bsk"></div><div class="bsk"></div></div>
 
   <div id="authView">
     <div class="card welcome" id="welcome"></div>
@@ -176,7 +188,7 @@
   </div>
 
   <script src="lang.js?v=15"></script>
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=33"></script>
   <script src="extra.js?v=30"></script>
 </body>
 </html>
