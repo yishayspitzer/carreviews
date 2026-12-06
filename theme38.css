@@ -1,0 +1,98 @@
+/* CarReviews theme v38: more color, clearer buttons, clear phone code, logo in the menu, neat users list.
+   Loaded AFTER theme37.css, overrides only. To go back to the v37 look: remove the theme38.css line from index.html. */
+:root{--tint:#eef4ff;--tint2:#dbe6fb;--blT:#1e40af;--pg:#edf2f9}
+html,html body{background:#edf2f9}
+html body{background:linear-gradient(180deg,#e3ebf8 0,#edf2f9 340px) no-repeat,#edf2f9}
+
+/* ---------- top bar ---------- */
+html #calBtn,html .topbar #langSel,html #logoutBtn{background:var(--tint);border-color:var(--tint2);color:var(--blT)}
+html #calBtn:hover,html .topbar #langSel:hover,html #logoutBtn:hover{background:#e0eaff;border-color:#bcd0f5;color:#1e3a8a}
+
+/* ---------- company card ---------- */
+html .card.co{position:relative;border:1px solid #d9e2f0 !important;border-inline-start-width:1px !important;
+  background:linear-gradient(180deg,#f5f8ff 0,#fff 130px) !important;box-shadow:0 1px 2px rgba(11,27,58,.06),0 6px 18px rgba(11,27,58,.06)}
+html .card.co::before{content:'';position:absolute;inset-block:14px;inset-inline-start:-1px;width:5px;border-radius:0 6px 6px 0;background:linear-gradient(180deg,#1d4ed8,#0c2454)}
+html[dir=rtl] .card.co::before{border-radius:6px 0 0 6px}
+html .card.co:hover{box-shadow:0 2px 4px rgba(11,27,58,.06),0 14px 34px rgba(29,78,216,.13)}
+html .card.co .meta svg,html .contactMini svg{color:#1d4ed8}
+
+/* phone code: easy to spot, with a word in front */
+html .codeBadge{display:inline-flex;align-items:center;gap:6px;vertical-align:4px;margin-inline-start:10px;padding:3px 11px 3px 4px;
+  background:#fff7ed;color:#c2410c;border:1.5px solid #fdba74;border-radius:10px;font-size:16px;font-weight:800;letter-spacing:.4px;line-height:1.3}
+html .codeBadge::before{content:'Code';font-size:11.5px;font-weight:700;letter-spacing:.2px;color:#fff;background:#f97316;border-radius:7px;padding:2px 7px}
+html[lang=ru] .codeBadge::before{content:'Код'}
+html[lang=es] .codeBadge::before{content:'Código'}
+html[lang=yi] .codeBadge{flex-direction:row-reverse;padding:3px 4px 3px 11px}
+html[lang=yi] .codeBadge::before{content:'קאוד'}
+
+/* score + call */
+html .card.co .score{background:#fff;border:1px solid #dfe7f5;box-shadow:0 1px 2px rgba(11,27,58,.04)}
+html .callbtn{box-shadow:0 4px 12px rgba(22,163,74,.28)}
+
+/* tabs = clear tinted buttons */
+html .card.co .tabs{border-top-color:#e4eaf4}
+html .card.co .tabs button{background:var(--tint);border-color:var(--tint2);color:var(--blT)}
+html .card.co .tabs button svg{color:#2563eb}
+html .card.co .tabs button:not(.on):hover{background:#e0eaff;border-color:#a9c2f2;color:#1e3a8a}
+html .card.co .tabs button .n{background:#fff;color:var(--blT);border:1px solid var(--tint2)}
+html .card.co .tabs button.on{background:#0c2454;border-color:#0c2454;color:#fff}
+html .card.co .tabs button.on svg{color:#fff}
+html .card.co .tabs button.on .n{border-color:transparent}
+html .card.co .tabs button[data-write]:not(.on){box-shadow:0 4px 12px rgba(249,115,22,.28)}
+html .card.co .tabs button[data-write] svg{color:#fff}
+
+/* small extra actions = visible small buttons */
+html .card.co .more{gap:8px}
+html .card.co .more button{background:#f3f6fb;border:1px solid #e1e7f1;color:#41506b;font-weight:600;padding:6px 12px}
+html .card.co .more button:hover{background:#fff;border-color:#c5cfdf;color:var(--ink)}
+html .card.co .more button.gold{background:#fff7ed;border:1px solid #fed7aa;color:#c2410c}
+html .card.co .more button.danger{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c}
+
+/* best of the month */
+html #bestBox{position:relative;background:linear-gradient(90deg,#fff7ed,#fff 60%);border-color:#fde3c8}
+
+/* ---------- side menu: logo on top ---------- */
+.sbLogo{display:none}
+@media (min-width:1000px){
+  html .card.ctrlPanel{background:linear-gradient(180deg,#0f2a5c 0,#0b1d42 55%,#091733 100%)}
+  html .sbBrand{background:#fff;border:0;border-radius:14px;padding:8px 10px;margin:0 0 14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  html .sbBrand > div{display:none}
+  html .sbBrand .sbLogo{display:block;width:100%;height:auto}
+  html .ctrlPanel button.ghost svg{color:#8fb0ff}
+  html .ctrlPanel button.ghost:hover svg{color:#fb923c}
+  html #topStats > div{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04))}
+  html #topStats b{color:#fff}
+  html #topStats > div:first-child b{color:#fdba74}
+}
+/* small screens, logged in: keep a small logo above the page */
+@media (max-width:999px){
+  html.cr-main .hero{display:flex;margin:10px 0 4px}
+  html.cr-main .hero .logoCard{padding:6px 10px;max-width:340px;margin:0 auto}
+  html.cr-main .hero .logoBox img{max-height:80px}
+  html .ctrlPanel .btns > button{background:var(--tint);border-color:var(--tint2);color:var(--blT)}
+  html .ctrlPanel .filters > button{background:var(--tint);border-color:var(--tint2);color:var(--blT)}
+}
+
+/* ---------- users list (admin): compact cards, no empty space ---------- */
+html #usersPanel:not(.hidden){display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;padding:18px}
+html #usersPanel > .row:first-child{grid-column:1/-1;margin:0 0 4px;padding-bottom:12px;border-bottom:1px solid #e4eaf4;flex-wrap:wrap;gap:10px}
+html #usersPanel > .row:first-child h4{margin:0;font-size:18px;color:var(--ink)}
+html #usersPanel > .row:first-child h4 svg{color:#1d4ed8}
+html #usersPanel > .row:first-child button{background:var(--tint);border:1px solid var(--tint2);color:var(--blT)}
+html #usersPanel > p.meta{grid-column:1/-1}
+html #usersPanel .urow{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:8px;margin:0;padding:12px 14px;
+  background:#f8faff;border:1px solid #dfe7f5;border-radius:14px}
+html #usersPanel .urow.idle{background:#fffbeb;border-color:#fcd34d;padding-inline:14px}
+html #usersPanel .urow > div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+html #usersPanel .urow > div:first-child > svg{color:#1d4ed8}
+html #usersPanel .urow b{font-size:15.5px;color:var(--ink)}
+html #usersPanel .urow .meta.em{flex:1 1 100%;order:3;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+html #usersPanel .urow .callbtn.sm{order:2;margin-inline-start:auto;padding:4px 10px;font-size:13px;border-radius:9px;box-shadow:none}
+html #usersPanel .urow > div:first-child > div{flex:1 1 100%;order:4;display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 0 !important}
+html #usersPanel .ustat{margin:0;background:#fff;border:1px solid #dfe7f5;color:#334465;font-weight:600}
+html #usersPanel .ustat svg{color:#1d4ed8}
+html #usersPanel .ustat.warn{background:#fde68a;border-color:#fcd34d;color:#78350f}
+html #usersPanel .flag,html #usersPanel .tagban{margin:0}
+html #usersPanel .urow > button{align-self:flex-end;margin:0;height:32px;min-height:32px;padding:0 12px;font-size:13px;border-radius:9px}
+html #usersPanel .urow > button.danger{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c}
+html #usersPanel .urow > button.danger:hover{background:#fee2e2}
