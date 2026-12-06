@@ -1,0 +1,159 @@
+/* CarReviews theme v37: full new look (calm, clean, organized). Loaded AFTER theme35.css, overrides only.
+   To go back to the v36 look: remove the theme37.css line from index.html. */
+:root{
+  --ink:#0b1b3a; --ink2:#334465; --mut:#6b7891; --bd:#e3e8f1; --bd2:#eef1f6; --pg:#f4f6fa; --card:#fff;
+  --nv:#0c2454; --bl:#1d4ed8; --or:#f97316; --or2:#ea580c; --gr:#16a34a;
+  --sh1:0 1px 2px rgba(11,27,58,.05),0 1px 3px rgba(11,27,58,.04);
+  --sh2:0 2px 4px rgba(11,27,58,.04),0 12px 32px rgba(11,27,58,.09);
+  --r:16px;
+}
+html{background:var(--pg)}
+html body{background:var(--pg);color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:rgba(249,115,22,.22)}
+
+/* ---------- top ---------- */
+html #hotlineBar{background:var(--nv);color:#c9d6ee;font-size:13.5px;font-weight:500;padding:7px 12px}
+html #hotlineBar a{font-size:13.5px;padding:2px 12px;box-shadow:none}
+html .topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);box-shadow:0 1px 0 var(--bd)}
+html .topbar .wrap{padding-top:8px;padding-bottom:8px}
+html #calBtn,html .topbar #langSel,html #logoutBtn{height:38px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--ink2);font-weight:500;font-size:14px}
+html #calBtn:hover,html .topbar #langSel:hover,html #logoutBtn:hover{border-color:#c5cfdf;background:#fff;color:var(--ink)}
+html #userbar{color:var(--ink2);font-size:14px}
+
+/* ---------- logged in: no big logo picture (the name is in the menu / top bar) ---------- */
+html.cr-main .hero{display:none}
+.hero .logoCard{box-shadow:var(--sh1);border:1px solid var(--bd)}
+.hero .logoBox img{max-height:150px;width:auto}
+
+/* ---------- cards, buttons, fields ---------- */
+html .card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh1)}
+html button{border-radius:11px;font-weight:600}
+html input,html textarea,html select{border:1px solid #d5dce8;border-radius:11px;background:#fff}
+html input:focus,html textarea:focus,html select:focus{border-color:var(--bl);box-shadow:0 0 0 3px rgba(29,78,216,.13)}
+
+/* ---------- company card ---------- */
+#companies{display:flex;flex-direction:column;gap:14px}
+#companies > .card{margin:0}
+html .card.co{background:#fff !important;border:1px solid var(--bd) !important;border-inline-start-width:4px !important;border-radius:18px;padding:20px 22px;box-shadow:var(--sh1);transition:box-shadow .2s,transform .2s}
+html .card.co:hover{box-shadow:var(--sh2)}
+html .card.co .chead{align-items:flex-start;gap:16px 24px}
+html .card.co .cinfo{align-items:flex-start}
+html .card.co .clogo{width:58px;height:58px;object-fit:contain;border-radius:14px;border:1px solid var(--bd);background:#fff;padding:4px}
+html .cname{font-size:21px;font-weight:800;color:var(--ink);line-height:1.25;letter-spacing:-.2px}
+html .codeBadge{display:inline-block;vertical-align:3px;margin-inline-start:6px;background:var(--pg);color:var(--ink2);border:1px solid var(--bd);border-radius:8px;padding:1px 8px;font-size:12.5px;font-weight:700;letter-spacing:.3px}
+html .card.co .meta{color:var(--mut);font-size:14.5px;margin-top:4px}
+html .card.co .pill{margin-top:8px;font-size:12.5px;padding:3px 10px;font-weight:600;background:#ecfdf3;border-color:#bbf0cf;color:#15803d}
+html .card.co .pill.low{background:#fef2f2;border-color:#fbd0d0;color:#b91c1c}
+html .scoreCol{display:flex;flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:8px}
+html .scoreCol > *{margin:0}
+html .callbtn{white-space:nowrap}
+html .card.co .score{justify-content:flex-start;gap:12px;padding:8px 14px;border:0;border-radius:13px;background:var(--pg);box-shadow:none}
+html .card.co .score .big{font-size:30px}
+html .card.co .score .cnt{color:var(--mut);font-weight:500}
+html .callbtn{border-radius:13px;padding:11px 16px;font-weight:700;font-size:15px;background:var(--gr);box-shadow:none}
+html .callbtn:hover{background:#15803d;filter:none}
+html .contactMini{margin-top:12px;gap:6px 18px;font-size:14px;color:var(--mut)}
+/* tabs = one neat row of equal buttons */
+html .card.co .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--bd2)}
+html .card.co .tabs button{--c:var(--ink2);justify-content:center;margin:0;height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink2);font-size:14.5px;font-weight:600;box-shadow:none}
+html .card.co .tabs button:not(.on):hover{background:var(--pg);border-color:#c5cfdf;color:var(--ink)}
+html .card.co .tabs button.on{background:var(--nv);border-color:var(--nv);color:#fff}
+html .card.co .tabs button .n{background:var(--pg);color:var(--ink2);border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
+html .card.co .tabs button.on .n{background:rgba(255,255,255,.2);color:#fff}
+html .card.co .tabs button[data-write]:not(.on){background:var(--or);border-color:var(--or);color:#fff;box-shadow:none}
+html .card.co .tabs button[data-write]:not(.on):hover{background:var(--or2);border-color:var(--or2);filter:none}
+html .card.co .tabs button[data-write].on{background:var(--or2);border-color:var(--or2)}
+/* small extra actions = quiet links */
+html .card.co .more{margin-top:10px;padding-top:0;border:0;justify-content:flex-end;gap:4px}
+html .card.co .more button{background:transparent;border:0;color:var(--mut);font-size:13px;font-weight:500;padding:5px 10px;border-radius:8px}
+html .card.co .more button:hover{background:var(--pg);color:var(--ink)}
+html .card.co .more button.gold{color:#c2410c;background:transparent;border:0}
+html .card.co .more button.danger{color:#b91c1c;background:transparent;border:0}
+html .card.co .more:empty{display:none}
+html .detail{margin-top:16px;padding-top:16px;border-top:1px solid var(--bd2)}
+html .sect{border:1px solid var(--bd);border-radius:14px;background:#fff}
+html .rev{border:1px solid var(--bd);border-radius:14px;box-shadow:none}
+
+/* best of the month */
+html #bestBox{padding:16px 18px}
+html #bestBox h3{font-size:17px}
+html #bestBox button.ghost{border:1px solid var(--bd);background:var(--pg);border-radius:13px;padding:10px 14px}
+html #bestBox button.ghost:hover{background:#fff;border-color:#c5cfdf}
+
+/* ---------- side menu (wide screens) ---------- */
+@media (min-width:1000px){
+  html .card.ctrlPanel{background:#0b1d42;box-shadow:none;padding:20px 14px 16px;gap:4px}
+  html .sbBrand{padding:4px 10px 18px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.1)}
+  html .sbBrand small{color:#8d9bb8}
+  html #topStats{margin:0 0 14px;gap:8px}
+  html #topStats > div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 6px}
+  html #topStats b{font-size:22px}
+  html #topStats span{color:#9fb0cf;font-size:12px}
+  html .ctrlPanel .btns{gap:2px}
+  html .ctrlPanel button.ghost{height:42px;min-height:42px;color:#c3cde0;font-size:14.5px;font-weight:500;border-radius:10px}
+  html .ctrlPanel button.ghost:hover{background:rgba(255,255,255,.07);color:#fff}
+  html .ctrlPanel button.ghost:hover::before{display:none}
+  html .ctrlPanel #howBtn{margin-top:6px;border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 10px 10px;padding-top:2px}
+  html .ctrlPanel #addToggle{height:48px;border-radius:12px;background:var(--or);box-shadow:none;font-size:15px}
+  html .ctrlPanel #addToggle:hover{background:var(--or2);filter:none}
+  html.cr-main .wrap{max-width:1060px}
+  html.cr-main #mainView{padding-top:6px}
+}
+
+/* ---------- logged out, wide screens: letter and log-in box side by side (log-in stays in view) ---------- */
+@media (min-width:1100px){
+  html:not(.cr-main) .wrap{max-width:1200px}
+  html:not(.cr-main) #authView:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start;margin-top:8px}
+  html:not(.cr-main) #authView .welcome{margin:0;max-width:none}
+  html:not(.cr-main) #authView .box.card{position:sticky;top:78px;margin:0;width:auto;max-width:none}
+}
+
+/* ---------- small screens ---------- */
+@media (max-width:999px){
+  html .card.ctrlPanel{padding:14px 0;border-radius:18px}
+  html .ctrlPanel .btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 14px;padding:0}
+  html .ctrlPanel .btns > button{flex:1 1 auto;width:auto;height:42px;min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--bd);background:#fff;color:var(--ink2);font-size:14px;white-space:nowrap}
+  html .ctrlPanel .btns > button#addToggle{order:99;flex:1 1 100%;height:46px;background:var(--or);border-color:var(--or);color:#fff}
+  html #topStats{margin:0 14px 12px}
+}
+@media (max-width:640px){
+  html .card.co{padding:16px}
+  html .cname{font-size:19px}
+  html .scoreCol{flex:1 1 100%;flex-direction:column}
+  html .card.co .score{justify-content:center}
+  html .card.co .tabs{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- v37b: filters live in the side menu (wide screens); the middle is only the companies ---------- */
+@media (min-width:1000px){
+  html .ctrlPanel #tCompanies{order:0;margin:4px 0 0;padding:6px 10px 6px;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#7f8fb0;background:none}
+  html .ctrlPanel .filters{order:1;gap:6px;padding:0 0 14px;margin:0 0 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+  html .ctrlPanel .btns{order:2}
+  html .ctrlPanel .filters .sw{height:44px}
+  html .ctrlPanel .filters .sw input{height:44px;border-radius:11px;padding-inline-start:40px;font-size:15px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff}
+  html .ctrlPanel .filters .sw input::placeholder{color:#8d9bb8}
+  html .ctrlPanel .filters .sw input:focus{background:rgba(255,255,255,.12);border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.18)}
+  html .ctrlPanel .filters .sw svg{inset-inline-start:13px;width:18px;height:18px;color:#8d9bb8}
+  html .ctrlPanel #sortDD{margin:0}
+  html .ctrlPanel #sortDDBtn{height:44px;min-height:44px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:14.5px}
+  html .ctrlPanel #sortDDBtn:hover,html .ctrlPanel #sortDD.open #sortDDBtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24)}
+  html .ctrlPanel #sortDDList .bx{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);border-radius:11px}
+  html .ctrlPanel #sortDDList .bx button.on{background:rgba(249,115,22,.2);color:#fff}
+  html .ctrlPanel #sortDDList .bx button.on::after{content:'\2713';color:#fb923c;font-weight:800}
+  html .ctrlPanel .filters > button.ghost{height:40px;min-height:40px}
+  html .ctrlPanel #mineBtn.on{background:rgba(249,115,22,.2);color:#fff;box-shadow:inset 3px 0 0 #f97316}
+  html[dir=rtl] .ctrlPanel #mineBtn.on{box-shadow:inset -3px 0 0 #f97316}
+  html.cr-main #mainView{padding-top:18px}
+}
+/* small screens: the options card above the list, neat */
+@media (max-width:999px){
+  html .ctrlPanel #tCompanies{margin:0;padding:0 14px 4px;background:none;color:var(--ink);font-size:20px}
+  html .ctrlPanel .filters{gap:8px;margin:4px 14px 6px}
+  html .ctrlPanel .filters .sw{flex:1 1 100%;height:46px}
+  html .ctrlPanel .filters .sw input{height:46px;border:1px solid transparent;background:var(--pg);border-radius:12px;padding-inline-start:42px;font-size:16px}
+  html .ctrlPanel .filters .sw input:focus{background:#fff;border-color:var(--bl)}
+  html .ctrlPanel .filters select{flex:1 1 100%;height:44px;border-radius:12px;border:1px solid var(--bd)}
+  html .ctrlPanel .filters > button{flex:1 1 40%;height:auto;min-height:42px;border-radius:12px;border:1px solid var(--bd);background:#fff;color:var(--ink2);white-space:normal;line-height:1.2}
+  html .ctrlPanel #mineBtn.on{background:var(--or);border-color:var(--or);color:#fff}
+  html .ctrlPanel .btns{padding-top:10px;border-top:1px solid var(--bd2)}
+}
