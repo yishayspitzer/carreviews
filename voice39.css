@@ -1,0 +1,82 @@
+/* CarReviews phone admin (voice.html) look v39: same look as the main site (theme38).
+   Loaded AFTER the inline styles, overrides only. To go back to the old look: remove the voice39.css line from voice.html. */
+:root{--navy:#0c2454;--navy2:#091733;--blue:#1d4ed8;--gold:#f97316;--orange:#f97316;--bg:#edf2f9;--line:#d9e2f0;--line2:#e4eaf4;
+  --text:#0b1b3a;--muted:#6b7891;--r:16px;--shadow:0 1px 2px rgba(11,27,58,.06),0 6px 18px rgba(11,27,58,.06);
+  --tint:#eef4ff;--tint2:#dbe6fb;--blT:#1e40af}
+body{background:linear-gradient(180deg,#e3ebf8 0,#edf2f9 340px) no-repeat,#edf2f9;color:var(--text);-webkit-font-smoothing:antialiased}
+::selection{background:rgba(249,115,22,.22)}
+.vLogo{display:none}
+
+/* ---------- login ---------- */
+#loginView{background:linear-gradient(180deg,#dfe8f7 0,#edf2f9 70%)}
+.loginCard{border:1px solid var(--line);border-radius:20px;box-shadow:0 2px 4px rgba(11,27,58,.04),0 18px 48px rgba(11,27,58,.12)}
+.loginCard .logo{flex-direction:column;align-items:center;text-align:center;gap:4px;margin-bottom:12px}
+.loginCard .logo .mark,.loginCard h1{display:none}
+.loginCard .logo .vLogo{display:block;width:100%;max-width:300px;height:auto}
+.loginCard .sub{margin:0 0 4px;font-weight:600}
+.btn.full{background:var(--navy);box-shadow:0 4px 12px rgba(12,36,84,.25)}
+
+/* ---------- inputs ---------- */
+.in,.pwrow{border:1px solid #d5dce8;border-radius:11px}
+.in:focus,.pwrow:focus-within{border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+
+/* ---------- side menu (like the main site) ---------- */
+aside{background:linear-gradient(180deg,#0f2a5c 0,#0b1d42 55%,#091733 100%);box-shadow:4px 0 24px rgba(11,27,58,.16)}
+.brand{flex-direction:column;align-items:stretch;gap:8px;padding:0 0 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.brand .mark,.brand b{display:none}
+.brand .vLogo{display:block;width:100%;height:auto;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.brand > div{text-align:center}
+.brand small{color:#fdba74;font-size:12.5px;font-weight:700;letter-spacing:.3px}
+nav button{position:relative;min-height:42px;padding:10px 12px;color:#c3cde0;font-size:14.5px;border-radius:10px}
+nav button svg{color:#8fb0ff}
+nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+nav button:hover svg{color:#fb923c}
+nav button.on{background:rgba(255,255,255,.13);color:#fff;font-weight:700}
+nav button.on::before{content:'';position:absolute;inset-block:9px;inset-inline-start:0;width:3px;border-radius:3px;background:#f97316}
+nav button.on svg{color:#fdba74}
+nav button .cnt{background:#f97316;color:#fff}
+.me{border-top-color:rgba(255,255,255,.1)}
+.me .btn{background:rgba(255,255,255,.1)}
+.me .btn:hover{background:rgba(255,255,255,.18)}
+#siteLink{display:flex;width:100%;justify-content:center;margin:0 0 12px !important;text-decoration:none;background:#f97316;border:0;color:#fff;box-shadow:0 4px 12px rgba(249,115,22,.3)}
+#siteLink:hover{background:#ea580c;color:#fff}
+.me .em{color:#c3cde0;font-weight:500}
+
+/* ---------- cards ---------- */
+.card{border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,#f7f9ff 0,#fff 110px);box-shadow:var(--shadow)}
+.chead{background:var(--tint);border-bottom:1px solid var(--tint2);color:var(--text)}
+.h3 svg{color:#1d4ed8}
+.stat:hover{box-shadow:0 2px 4px rgba(11,27,58,.06),0 14px 34px rgba(29,78,216,.13)}
+.stat .ico{box-shadow:0 6px 14px rgba(11,27,58,.14)}
+.bg-blue{background:#1d4ed8} .bg-gold{background:#f97316} .bg-orange{background:#ea580c} .bg-teal{background:#0e7490}
+
+/* ---------- buttons ---------- */
+.btn{background:#1d4ed8;border-radius:11px;box-shadow:0 2px 6px rgba(29,78,216,.22)}
+.btn.ghost{background:var(--tint);color:var(--blT);border:1px solid var(--tint2);box-shadow:none}
+.btn.ghost:hover{background:#e0eaff;border-color:#a9c2f2;color:#1e3a8a}
+.btn.ghost.danger{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.btn.orange{background:#f97316;box-shadow:0 4px 12px rgba(249,115,22,.28)}
+.btn.green{box-shadow:0 4px 12px rgba(22,163,74,.25)}
+.btn.red{box-shadow:0 4px 12px rgba(220,38,38,.22)}
+
+/* ---------- tables / lists ---------- */
+.card[style*="padding:0"]{background:#fff}
+.tbl th{background:var(--tint);color:var(--blT);border-bottom:1px solid var(--tint2)}
+.tbl td{border-bottom:1px solid var(--line2)}
+.tbl tbody tr:hover td{background:#f5f8ff}
+.num{color:var(--navy)}
+.editbox{background:#f5f8ff;border-color:#a9c2f2}
+.rev{border-inline-start-color:#1d4ed8}
+.rev.pend{border-inline-start-color:#f97316}
+.rt span{background:var(--tint);border-color:var(--tint2);color:var(--blT)}
+.rt span b{color:var(--navy)}
+.cmt{background:#fff7ed;border-color:#fed7aa;border-inline-start-color:#f97316}
+.actions,.sep{border-top-color:var(--line2)}
+.p-blue{background:var(--tint);border-color:var(--tint2);color:var(--blT)}
+
+/* ---------- small screens ---------- */
+@media (max-width:900px){
+  .brand{padding-bottom:10px}
+  .brand .vLogo{max-width:230px;margin:0 auto}
+  nav button.on::before{display:none}
+}

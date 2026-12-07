@@ -657,10 +657,18 @@ function userRevsHtml(uid){
       renderCompanies();
     };
 
+    // v39: callers on the phone line have an account with a made-up e-mail (phone-1845...@phones.example.com)
+    // and the name "Phone 1234". Show the name the admin typed on the phone admin page instead, if there is one.
+    let phoneNames39 = {};
+    const phoneAcct39 = u => { const m = /^phone-(\d+)@phones\.example\.com$/i.exec(String(u.email || '')); return m ? m[1].slice(-10) : null; };
+    const uName39 = u => { const d = phoneAcct39(u); if (d) return phoneNames39[d] || u.full_name || ('Phone ' + d.slice(-4)); return u.full_name || '—'; };
+    const phoneWord39 = () => ({ yi: 'טעלעפאן', ru: 'Телефон', es: 'Teléfono' })[lang] || 'Phone';
     async function loadUsers() {
       userMap = {};
       if (!isAdmin) return;
-      const [a, b] = await Promise.all([sb.rpc('admin_users_v2'), sb.rpc('admin_user_activity')]);
+      const [a, b, c] = await Promise.all([sb.rpc('admin_users_v2'), sb.rpc('admin_user_activity'), sb.rpc('admin_phone_users_list')]);
+      phoneNames39 = {};
+      if (c && !c.error && c.data) c.data.forEach(p => { const d = String(p.phone || '').replace(/\D/g, '').slice(-10); const n = String(p.name || '').trim(); if (d && n) phoneNames39[d] = n; });
       if (!a.error && a.data) a.data.forEach(u => userMap[u.id] = u);
       if (!b.error && b.data) b.data.forEach(x => { if (userMap[x.uid]) Object.assign(userMap[x.uid], x); });
     }
@@ -871,7 +879,7 @@ function userRevsHtml(uid){
       {
         const cEsc = s => { s = String(s == null ? '' : s); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
         const rows = [['Name', 'Email', 'Phone', 'Calls', 'Reviews', 'Last login', 'Banned']];
-        all.forEach(u => rows.push([u.full_name || '', u.email || '', u.phone ? fmtPhone(u.phone) : '', u.n_calls || 0, u.n_reviews || 0, u.last_login ? String(u.last_login).slice(0, 10) : '', u.banned ? 'yes' : '']));
+        all.forEach(u => rows.push([uName39(u), phoneAcct39(u) ? '' : (u.email || ''), u.phone ? fmtPhone(u.phone) : '', u.n_calls || 0, u.n_reviews || 0, u.last_login ? String(u.last_login).slice(0, 10) : '', u.banned ? 'yes' : '']));
         save('carreviews-users-' + stamp + '.csv', '\uFEFF' + rows.map(r => r.map(cEsc).join(',')).join('\r\n') + '\r\n', 'text/csv;charset=utf-8');
       }
     };
@@ -921,7 +929,7 @@ function userRevsHtml(uid){
         (list.length ? list.map(u => `
           <div class="urow ${idle(u) ? 'idle' : ''}">
             <div>
-              ${ic('user')} <b>${esc(u.full_name || '—')}</b> <span class="meta em">${esc(u.email)}</span>
+              ${ic('user')} <b>${esc(uName39(u))}</b> ${phoneAcct39(u) ? `<span class="meta em">📞 ${esc(phoneWord39())} · <span class="ltr">…${esc(phoneAcct39(u).slice(-4))}</span></span>` : `<span class="meta em">${esc(u.email)}</span>`}
               ${u.phone ? `<a class="callbtn sm" href="${esc(telHref(u.phone))}">${ic('phone')} ${esc(fmtPhone(u.phone))}</a>` : ''}
               <div style="margin-top:4px">
                 <span class="ustat ${idle(u) ? 'warn' : ''}">${ic('phone')} ${esc(t_('actCalls'))}: ${u.n_calls || 0}</span>
