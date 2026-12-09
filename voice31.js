@@ -141,7 +141,7 @@ function susCompute31(){
   raw.cos.forEach(c => { coMap[c.id] = c; const d = susDigits31(c.phone); if (d.length === 10 && !coByPhone[d]) coByPhone[d] = c; });
   const who = r => r.user_id || (r.phone_hash ? 'h:' + r.phone_hash : 'r:' + r.id);
   const text = r => String(r.comment || '').trim().toLowerCase();
-  const priced = r => Number(r.price_paid) > 0 && !!r.trip_from && !!r.trip_to;
+  const priced = r => Number(r.price_paid) > 0 && !!r.trip_from && !!r.trip_to && !(Number(r.stops) > 0);   // v43: a price with stops is not compared (neither checked nor used as the usual price)
   const route = r => [area31(r.trip_from), area31(r.trip_to)].sort().join('|') + '|' + (r.round_trip ? 'round' : 'one');
   const live = r => r.approved !== false && !r.hidden_at;
   const byWho = {}, byCo = {}, byPair = {}, nText = {}, cosOf = {}, prices = {};
@@ -277,7 +277,7 @@ function susCard31(x){
   const tone = avg >= 4 ? 'bg-green' : avg >= 3 ? 'bg-gold' : 'bg-red';
   const stars = '★'.repeat(Math.round(avg)) + '☆'.repeat(5 - Math.round(avg));
   const rt = [['אנקום', r.punctuality], ['סערוויס', r.service], ['רייניקייט', r.cleanliness], ['פארן', r.driving], ['דרייווער', r.driver_service]].filter(y => y[1] != null).map(y => `<span>${y[0]}<b>${esc(y[1])}</b></span>`).join('');
-  const ride = [r.trip_from && r.trip_to ? `${esc(r.trip_from)} → ${esc(r.trip_to)}` : '', r.price_paid != null ? '$' + esc(r.price_paid) : '', r.round_trip ? 'הין און צוריק' : '', esc(r.trip_date || '')].filter(Boolean).join(' · ');
+  const ride = [r.trip_from && r.trip_to ? `${esc(r.trip_from)} → ${esc(r.trip_to)}` : '', r.price_paid != null ? '$' + esc(r.price_paid) : '', r.round_trip ? 'הין און צוריק' : '', Number(r.stops) > 0 ? `מיט ${esc(r.stops)} סטאפ${Number(r.stops) === 1 ? '' : 'ס'}` : '', esc(r.trip_date || '')].filter(Boolean).join(' · ');
   const hid = x.st === 'hidden';
   const reason = hid ? ((typeof REASONS17 !== 'undefined' && REASONS17[r.hidden_reason]) || r.hidden_reason || '') : '';
   const state = hid ? `<span class="pill p-red">פארשטעקט${reason ? ' · ' + esc(reason) : ''}</span>`

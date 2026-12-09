@@ -126,6 +126,14 @@
       if (T.ru) Object.assign(T.ru, { baseLbl: 'База', baseTitle: 'База (где находится компания)', basePh: 'Где находится компания? (напр. Monroe)' });
       if (T.es) Object.assign(T.es, { baseLbl: 'Base', baseTitle: 'Base (dónde está la empresa)', basePh: '¿Dónde está la empresa? (ej. Monroe)' });
     } catch (e) {}
+    // v43: stops included in the price
+    try {
+      Object.assign(T.yi, { stopsIncl: 'אין די פרייז זענען אריינגערעכנט סטאפס', stopsHowMany: 'וויפיל סטאפס?', stopsBadge: 'מיט {n} סטאפס', stopsBadge1: 'מיט 1 סטאפ', badStops: 'שרייבט וויפיל סטאפס (1 ביז 20)' });
+      Object.assign(T.en, { stopsIncl: 'The price includes stops', stopsHowMany: 'How many stops?', stopsBadge: 'incl. {n} stops', stopsBadge1: 'incl. 1 stop', badStops: 'Enter how many stops (1 to 20)' });
+      if (T.ru) Object.assign(T.ru, { stopsIncl: 'В цену входят остановки', stopsHowMany: 'Сколько остановок?', stopsBadge: 'вкл. {n} остановок', stopsBadge1: 'вкл. 1 остановку', badStops: 'Укажите число остановок (от 1 до 20)' });
+      if (T.es) Object.assign(T.es, { stopsIncl: 'El precio incluye paradas', stopsHowMany: '¿Cuántas paradas?', stopsBadge: 'incl. {n} paradas', stopsBadge1: 'incl. 1 parada', badStops: 'Escriba cuántas paradas (1 a 20)' });
+    } catch (e) {}
+    const stopsBadge43 = n => (Number(n) === 1 ? t_('stopsBadge1') : t_('stopsBadge').replace('{n}', String(n)));
     const t_ = k => {
       const v = (T[lang] && T[lang][k]) || T.en[k] || k;
       return lang === 'yi' ? cleanYi(v) : v;
@@ -629,7 +637,7 @@ function userRevsHtml(uid){
       if (nm) return nm;
       let d = String(ph || '').replace(/\D/g, '');
       if (d.length === 11 && d[0] === '1') d = d.slice(1);
-      return d.length >= 7 ? 'Car service ' + d : '';
+      return d.length >= 7 ? 'Car Service ' + fmtPhone(d) : '';   // v43: with dashes, like the others (Car Service 929-216-1348)
     };
 
     $('saveCompany').onclick = async () => {
@@ -768,6 +776,7 @@ function userRevsHtml(uid){
       if (r.trip_from || r.trip_to) bits.push(`<span>${ic('pin')} ${esc(r.trip_from ? placeLabel(r.trip_from) : '?')} → ${esc(r.trip_to ? placeLabel(r.trip_to) : '?')}</span>`);
       if (hasPrice(r)) bits.push(`<span class="price">${esc(money(r.price_paid))}</span>`);
       if (hasPrice(r) && r.toll_included) bits.push(`<span class="rtbadge">${esc(t_('tollIncl'))}</span>`);
+      if (hasPrice(r) && Number(r.stops) > 0) bits.push(`<span class="rtbadge stops43">${esc(stopsBadge43(r.stops))}</span>`);   // v43
       if (hasPrice(r) && r.round_trip) bits.push(rtBadge(r));
       if (hasPrice(r) && r.round_trip && r.first_hour_free) bits.push(`<span class="rtbadge">${esc(t_('firstHourFree'))}</span>`);
       if (hasPrice(r) && r.round_trip && r.hourly_price != null) bits.push(`<span class="rtbadge">${esc(t_('hourlyPrice'))}: ${esc(money(r.hourly_price))}</span>`);
@@ -972,7 +981,7 @@ function userRevsHtml(uid){
         sb.from('companies').select('*').order('created_at', { ascending: false }),
         sb.from('company_stats').select('*'),
         sb.from('company_recommend').select('*'),
-        sb.from('reviews_public').select('company_id,price_paid,comment,trip_from,trip_to,approved,round_trip,is_mine'),
+        sb.from('reviews_public').select('company_id,price_paid,comment,trip_from,trip_to,approved,round_trip,is_mine,stops'),
         loadUsers(), loadSuggestions(), loadRequests(), loadMessages(), loadPermReqs(), loadReviewAdmin(), loadRecentPlaces(), loadMyReq()
       ]);
       if (cRes.error) { box.innerHTML = '<div class="card">' + esc(t_('error')) + ': ' + esc(cRes.error.message) + '</div>'; return; }
@@ -981,7 +990,7 @@ function userRevsHtml(uid){
       recStats = {}; (rRes.data || []).forEach(s => recStats[s.company_id] = s);
       cnts = {};
       myCos = new Set((xRes.data || []).filter(r => r.is_mine).map(r => r.company_id));
-      pricedAll = (xRes.data || []).filter(r => r.approved !== false && hasPrice(r) && Number(r.price_paid) > 0);
+      pricedAll = (xRes.data || []).filter(r => r.approved !== false && hasPrice(r) && Number(r.price_paid) > 0 && !(Number(r.stops) > 0));   // v43: trips with stops are not compared
       (xRes.data || []).forEach(r => {
         if (r.approved === false) return;
         const o = cnts[r.company_id] = cnts[r.company_id] || { p: 0, c: 0 };
@@ -1190,6 +1199,8 @@ function userRevsHtml(uid){
       draft.price = $('revPrice').value;
       draft.round = $('revRound') ? $('revRound').checked : false;
       draft.toll = $('revToll') ? $('revToll').checked : false;
+      draft.stopsOn = $('revStopsOn') ? $('revStopsOn').checked : false;   // v43
+      draft.stops = $('revStops') ? $('revStops').value : '';
       draft.free = $('revFree') ? $('revFree').checked : false;
       draft.hour = $('revHour') ? $('revHour').value : '';
       draft.comment = $('revComment').value;
@@ -1233,6 +1244,8 @@ function userRevsHtml(uid){
         draft.to = mine.trip_to || '';
         draft.round = !!mine.round_trip;
         draft.toll = !!mine.toll_included;
+        draft.stopsOn = Number(mine.stops) > 0;   // v43
+        draft.stops = Number(mine.stops) > 0 ? String(mine.stops) : '';
         draft.free = !!mine.first_hour_free;
         draft.hour = (mine.hourly_price !== null && mine.hourly_price !== undefined) ? String(mine.hourly_price) : '';
         draft.price = (mine.price_paid !== null && mine.price_paid !== undefined) ? String(mine.price_paid) : '';
@@ -1308,6 +1321,11 @@ function userRevsHtml(uid){
               <div class="pricewrap"><span class="dol">$</span><input id="revPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="${esc(draft.price || '')}"></div>
               <div id="routeHint" class="routeHint hidden"></div>
               <label class="rtcheck"><input type="checkbox" id="revToll" ${draft.toll ? 'checked' : ''}> <span>${esc(t_('tollIncl'))}</span></label>
+              <label class="rtcheck"><input type="checkbox" id="revStopsOn" ${draft.stopsOn ? 'checked' : ''}> <span>${esc(t_('stopsIncl'))}</span></label>
+              <div id="stopsExtra" class="${draft.stopsOn ? '' : 'hidden'}">
+                <label class="plabel" for="revStops" style="margin-top:8px">${esc(t_('stopsHowMany'))}</label>
+                <div class="pricewrap stopswrap"><input id="revStops" type="number" inputmode="numeric" min="1" max="20" step="1" placeholder="1" value="${esc(draft.stops || '')}"></div>
+              </div>
               <label class="rtcheck"><input type="checkbox" id="revRound" ${draft.round ? 'checked' : ''}> <span>${esc(t_('roundTrip'))}</span></label>
               <div id="rtExtra" class="${draft.round ? '' : 'hidden'}">
                 <label class="rtcheck"><input type="checkbox" id="revFree" ${draft.free ? 'checked' : ''}> <span>${esc(t_('firstHourFree'))}</span></label>
@@ -1383,7 +1401,7 @@ function userRevsHtml(uid){
           if (r.trip_date) bits.push(hebFromStr(r.trip_date));   // v14: weekday + Hebrew date
           if (r.time_of_day && TODS.includes(r.time_of_day)) bits.push(t_('tod_' + r.time_of_day));
           return `<div class="prow">
-            <div><div class="pr-route">${esc(routeName(r))} ${rtBadge(r)}</div><div class="pr-meta">${esc(bits.join(' · '))}</div></div>
+            <div><div class="pr-route">${esc(routeName(r))} ${rtBadge(r)}${Number(r.stops) > 0 ? ` <span class="rtbadge stops43">${esc(stopsBadge43(r.stops))}</span>` : ''}</div><div class="pr-meta">${esc(bits.join(' · '))}</div></div>
             <span class="price">${esc(money(r.price_paid))}</span>
           </div>`;
         }).join('');
@@ -1473,6 +1491,11 @@ function userRevsHtml(uid){
     document.addEventListener('change', (e) => {
       const el = e.target;
       if (el && el.id === 'revRound' && $('rtExtra')) $('rtExtra').classList.toggle('hidden', !el.checked);
+      if (el && el.id === 'revStopsOn' && $('stopsExtra')) {   // v43
+        $('stopsExtra').classList.toggle('hidden', !el.checked);
+        if (el.checked && $('revStops') && !$('revStops').value) $('revStops').value = '1';
+        if (el.checked && $('revStops')) $('revStops').focus();
+      }
       if (el && el.classList && el.classList.contains('placeSel')) {
         const txt = $(el.id + 'Txt');
         if (txt) {
@@ -1837,6 +1860,13 @@ function userRevsHtml(uid){
         if (dv && dv > isoOf(new Date())) return toast(t_('pickDate'), true);
 
         const isRound = price_paid !== null && $('revRound').checked;
+        // v43: number of stops included in the price (null = no stops)
+        let stops = null;
+        if (price_paid !== null && $('revStopsOn') && $('revStopsOn').checked) {
+          const sv = Number(($('revStops').value || '').trim());
+          if (!Number.isInteger(sv) || sv < 1 || sv > 20) return showMsg(msg, t_('badStops'), false, 5000);
+          stops = sv;
+        }
         const hourRaw = $('revHour') ? $('revHour').value.trim() : '';
         const vals = {
           comment: $('revComment').value.trim() || null,
@@ -1849,6 +1879,7 @@ function userRevsHtml(uid){
           price_paid,
           round_trip: isRound,
           toll_included: price_paid !== null ? !!$('revToll').checked : false,
+          stops,
           first_hour_free: isRound ? !!$('revFree').checked : false,
           hourly_price: (isRound && hourRaw !== '' && isFinite(Number(hourRaw))) ? Math.round(Number(hourRaw) * 100) / 100 : null,
           price: null,
