@@ -998,6 +998,9 @@ function userRevsHtml(uid){
       const box = $('companies');
       vcfBtnLabel19();
       const q = $('search').value.trim().toLowerCase();
+      // v42: phone search ignores dashes, spaces, brackets and a leading 1 (845-500-0 = 8455000 = (845) 500-0)
+      let qDig42 = /^[\d\s()+.\-]+$/.test(q) ? q.replace(/\D/g, '') : '';
+      if (qDig42.length === 11 && qDig42[0] === '1') qDig42 = qDig42.slice(1);
       const mode = $('sort').value;
       const ov = c => (stats[c.id] && stats[c.id].overall != null) ? Number(stats[c.id].overall) : 0;
       const cnt = c => stats[c.id] ? stats[c.id].review_count : 0;
@@ -1006,7 +1009,7 @@ function userRevsHtml(uid){
       let list = allCompanies.filter(c =>
         !q || (c.name || '').toLowerCase().includes(q) || (c.description || '').toLowerCase().includes(q) ||
         (c.city || '').toLowerCase().includes(q) || (c.base || '').toLowerCase().includes(q) || placeLabel((c.city || '').trim()).toLowerCase().includes(q) ||
-        (c.phone || '').includes(q) || (/^\d+$/.test(qNum) && String(c.phone_code || '') === String(Number(qNum))));
+        (c.phone || '').includes(q) || (qDig42.length >= 3 && String(c.phone || '').replace(/\D/g, '').includes(qDig42)) || (/^\d+$/.test(qNum) && String(c.phone_code || '') === String(Number(qNum))));
       if (mineOnly) list = list.filter(c => myCos.has(c.id));
 
       if (mode === 'code') list.sort((a, b) => (a.phone_code ?? 99999) - (b.phone_code ?? 99999));
