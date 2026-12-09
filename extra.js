@@ -361,7 +361,10 @@ function v36Top() {
   let n = 0;
   list.forEach(c => { const s = stats && stats[c.id]; n += s ? (Number(s.review_count) || 0) : 0; });
   st.classList.toggle('hidden', !list.length);
-  st.innerHTML = `<div><b>${list.length}</b><span>${esc(t_('companies'))}</span></div><div><b>${n}</b><span>${esc(t_('reviews'))}</span></div>`;
+  // v40: the review count is shown only to the admin until there are REV_PUBLIC_MIN reviews; then everyone sees it
+  const showRev = isAdmin || n >= 100;
+  st.classList.toggle('one', !showRev);
+  st.innerHTML = `<div><b>${list.length}</b><span>${esc(t_('companies'))}</span></div>` + (showRev ? `<div><b>${n}</b><span>${esc(t_('reviews'))}</span></div>` : '');
   if ($('howModal') && $('howModal').classList.contains('on')) v36How(true);
 }
 function v36How(open) {

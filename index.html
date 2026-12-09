@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="theme35.css?v=36">
   <link rel="stylesheet" href="theme37.css?v=37">
   <link rel="stylesheet" href="theme38.css?v=38">
+  <link rel="stylesheet" href="theme40.css?v=40">
 </head>
 <body>
   <div id="hotlineBar"></div>
@@ -196,6 +197,8 @@
       <div id="addMsg" class="msg"></div>
       <input id="cName" type="text">
       <div id="cCityBox"></div>
+      <label class="plabel hidden" id="cBaseLbl" for="cBase"></label>
+      <input id="cBase" type="text" maxlength="80" class="hidden">
       <textarea id="cDesc" rows="3"></textarea>
       <input id="cPhone" type="text">
       <input id="cEmail" type="email">
@@ -213,7 +216,7 @@
 
   <script>(function(){var m=document.getElementById("mainView"),r=document.documentElement;if(!m||!window.MutationObserver)return;var f=function(){r.classList.toggle("cr-main",!m.classList.contains("hidden"))};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:["class"]});f()})()</script>
   <script src="lang.js?v=15"></script>
-  <script src="app.js?v=39"></script>
-  <script src="extra.js?v=36"></script>
+  <script src="app.js?v=40"></script>
+  <script src="extra.js?v=40"></script>
 </body>
 </html>

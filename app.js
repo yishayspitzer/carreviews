@@ -119,6 +119,13 @@
       return T[n] ? n : 'en';
     }
     let lang = detectLang();
+    // v40: company base (where the company is located)
+    try {
+      Object.assign(T.yi, { baseLbl: 'בעיס', baseTitle: 'בעיס (וואו די קאמפאני געפינט זיך)', basePh: 'וואו איז די קאמפאני\'ס בעיס? (למשל Monroe)' });
+      Object.assign(T.en, { baseLbl: 'Based in', baseTitle: 'Base (where the company is located)', basePh: 'Where is the company based? (e.g. Monroe)' });
+      if (T.ru) Object.assign(T.ru, { baseLbl: 'База', baseTitle: 'База (где находится компания)', basePh: 'Где находится компания? (напр. Monroe)' });
+      if (T.es) Object.assign(T.es, { baseLbl: 'Base', baseTitle: 'Base (dónde está la empresa)', basePh: '¿Dónde está la empresa? (ej. Monroe)' });
+    } catch (e) {}
     const t_ = k => {
       const v = (T[lang] && T[lang][k]) || T.en[k] || k;
       return lang === 'yi' ? cleanYi(v) : v;
@@ -456,6 +463,8 @@ function userRevsHtml(uid){
       $('tLogoOpt').textContent = t_('logoOpt');
       $('tLogoOpt').classList.toggle('hidden', !isAdmin);
       $('cLogoFile').classList.toggle('hidden', !isAdmin);
+      if ($('cBase')) { $('cBase').placeholder = t_('basePh'); $('cBase').classList.remove('hidden'); }
+      if ($('cBaseLbl')) { $('cBaseLbl').textContent = t_('baseTitle'); $('cBaseLbl').classList.remove('hidden'); }
       $('saveCompany').textContent = isAdmin ? t_('saveCompany') : t_('sendForApproval');
       $('search').placeholder = t_('search');
       $('searchIc').innerHTML = ic('search');
@@ -629,6 +638,7 @@ function userRevsHtml(uid){
           phone: phoneRaw ? fmtPhone(phoneRaw) : null,
           email: $('cEmail').value.trim() || null
         };
+        row.base = ($('cBase') && $('cBase').value.trim()) || null;   // v40: customers may suggest it, admin approves
         if (isAdmin) {
           row.logo_url = await uploadLogo($('cLogoFile').files[0]);
           const { error } = await sb.from('companies').insert(row);
@@ -638,7 +648,7 @@ function userRevsHtml(uid){
           if (error) throw error;
           toast(t_('reqSent'));
         }
-        ['cName','cDesc','cPhone','cEmail','cLogoFile'].forEach(id => $(id).value = '');
+        ['cName','cDesc','cPhone','cEmail','cLogoFile','cBase'].forEach(id => { if ($(id)) $(id).value = ''; });
         renderCityBox(true);
         closeAdd();
         loadCompanies();
@@ -814,7 +824,7 @@ function userRevsHtml(uid){
         </div>`;
       }).join('');
 
-      const F = [['name','companyName'], ['city','cityPh'], ['description','description'], ['phone','phone'], ['email','email']];
+      const F = [['name','companyName'], ['city','cityPh'], ['base','baseTitle'], ['description','description'], ['phone','phone'], ['email','email']];
       const reqHtml = reqList.map(r => {
         const u = userMap[r.user_id];
         const cur = r.kind === 'edit' ? (allCompanies.find(c => c.id === r.company_id) || {}) : {};
@@ -894,7 +904,7 @@ function userRevsHtml(uid){
       list.forEach(c => {
         const nm = String(c.name).trim();
         L.push('BEGIN:VCARD', 'VERSION:3.0', 'N:' + vEsc(nm) + ';;;;', 'FN:' + vEsc(nm), 'ORG:' + vEsc(nm), 'TEL;TYPE=WORK,VOICE:' + e164(c.phone));
-        const note = [c.city ? placeLabel(String(c.city).trim()) : '', c.phone_code ? '#' + String(c.phone_code).padStart(2, '0') : ''].filter(Boolean).join(' · ');
+        const note = [c.base ? String(c.base).trim() : '', c.phone_code ? '#' + String(c.phone_code).padStart(2, '0') : ''].filter(Boolean).join(' · ');
         if (note) L.push('NOTE:' + vEsc(note));
         if (c.email) L.push('EMAIL:' + vEsc(c.email));
         L.push('END:VCARD');
@@ -987,7 +997,7 @@ function userRevsHtml(uid){
 
       let list = allCompanies.filter(c =>
         !q || (c.name || '').toLowerCase().includes(q) || (c.description || '').toLowerCase().includes(q) ||
-        (c.city || '').toLowerCase().includes(q) || placeLabel((c.city || '').trim()).toLowerCase().includes(q) ||
+        (c.city || '').toLowerCase().includes(q) || (c.base || '').toLowerCase().includes(q) || placeLabel((c.city || '').trim()).toLowerCase().includes(q) ||
         (c.phone || '').includes(q) || (/^\d+$/.test(qNum) && String(c.phone_code || '') === String(Number(qNum))));
       if (mineOnly) list = list.filter(c => myCos.has(c.id));
 
@@ -1011,6 +1021,7 @@ function userRevsHtml(uid){
             <div id="editMsg" class="msg"></div>
             <input id="eName" type="text" value="${esc(c.name)}" placeholder="${esc(t_('companyName'))}">
             ${placeSelect('eCity', (c.city || '').trim(), t_('cityPh'))}
+            <label class="plabel" for="eBase">${esc(t_('baseTitle'))}</label><input id="eBase" type="text" maxlength="80" value="${esc(c.base || '')}" placeholder="${esc(t_('basePh'))}">
             <textarea id="eDesc" rows="3" placeholder="${esc(t_('description'))}">${esc(c.description || '')}</textarea>
             <input id="ePhone" type="text" value="${esc(c.phone || '')}" placeholder="${esc(t_('phone'))}">
             <input id="eEmail" type="email" value="${esc(c.email || '')}" placeholder="${esc(t_('email'))}">
@@ -1056,6 +1067,7 @@ function userRevsHtml(uid){
                 ${c.logo_url ? `<img class="clogo" src="${esc(c.logo_url)}" alt="">` : ''}
                 <div>
                   <div class="cname">${esc(c.name)}${codeB}</div>
+                  ${c.base ? `<div class="baseChip"><span class="bl">${ic('pin')}${esc(t_('baseLbl'))}</span><b>${esc(c.base)}</b></div>` : ''}
                   ${c.description ? `<div class="meta">${esc(c.description)}</div>` : ''}
                   ${recPill}
                 </div>
@@ -1066,7 +1078,7 @@ function userRevsHtml(uid){
               </div>
             </div>
             <div class="contactMini">
-              ${c.city ? `<span>${ic('pin')}${esc(placeLabel((c.city || '').trim()))}</span>` : ''}
+
               ${c.email ? `<span class="em">${ic('mail')}${esc(c.email)}</span>` : ''}
             </div>
             ${sugHtml}
@@ -1603,6 +1615,7 @@ function userRevsHtml(uid){
         t.disabled = true;
         const d = r.data || {};
         const row = { name: d.name, city: d.city || null, description: d.description || null, phone: d.phone || null, email: d.email || null };
+        if (Object.prototype.hasOwnProperty.call(d, 'base')) row.base = d.base || null;   // v40
         let err = null;
         if (r.kind === 'add') err = (await sb.from('companies').insert(row)).error;
         else err = (await sb.from('companies').update(row).eq('id', r.company_id)).error;
@@ -1772,6 +1785,7 @@ function userRevsHtml(uid){
             phone: ph ? fmtPhone(ph) : null,
             email: $('eEmail').value.trim() || null
           };
+          if ($('eBase')) row.base = $('eBase').value.trim() || null;   // v40
           if (isAdmin) {
             const file = $('eLogoFile') ? $('eLogoFile').files[0] : null;
             if (file) row.logo_url = await uploadLogo(file);
