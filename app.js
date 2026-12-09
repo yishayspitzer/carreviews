@@ -624,8 +624,16 @@ function userRevsHtml(uid){
       toast(t_('msgSent'));
     };
 
+    // v41: no name given -> "Car service <10-digit number>", like the other companies without a name
+    const autoName41 = (nm, ph) => {
+      if (nm) return nm;
+      let d = String(ph || '').replace(/\D/g, '');
+      if (d.length === 11 && d[0] === '1') d = d.slice(1);
+      return d.length >= 7 ? 'Car service ' + d : '';
+    };
+
     $('saveCompany').onclick = async () => {
-      const name = $('cName').value.trim();
+      const name = autoName41($('cName').value.trim(), $('cPhone').value);
       if (!name) return showMsg($('addMsg'), t_('nameRequired'), false, 4000);
       const btn = $('saveCompany');
       btn.disabled = true;
@@ -1773,7 +1781,7 @@ function userRevsHtml(uid){
       if (ds.canceledit) { editingId = null; renderCompanies(); return; }
 
       if (ds.saveedit) {
-        const name = $('eName').value.trim();
+        const name = autoName41($('eName').value.trim(), $('ePhone').value);
         if (!name) return showMsg($('editMsg'), t_('nameRequired'), false, 4000);
         t.disabled = true;
         try {
