@@ -128,6 +128,11 @@
     } catch (e) {}
     // v43: stops included in the price
     try {
+      // v45: round trip -> price WITHOUT the waiting time (waiting is entered separately below)
+      Object.assign(T.yi, { priceNoWait: 'פרייז אָן די ווארט-צייט', rtNoWaitNote: 'די ווארט-צייט שרייבט מען באזונדער אונטן' });
+      Object.assign(T.en, { priceNoWait: 'Price without the waiting time', rtNoWaitNote: 'Enter the waiting time separately below' });
+      if (T.ru) Object.assign(T.ru, { priceNoWait: 'Цена без времени ожидания', rtNoWaitNote: 'Время ожидания укажите отдельно ниже' });
+      if (T.es) Object.assign(T.es, { priceNoWait: 'Precio sin el tiempo de espera', rtNoWaitNote: 'Escriba el tiempo de espera aparte, abajo' });
       Object.assign(T.yi, { stopsIncl: 'אין די פרייז זענען אריינגערעכנט סטאפס', stopsHowMany: 'וויפיל סטאפס?', stopsBadge: 'מיט {n} סטאפס', stopsBadge1: 'מיט 1 סטאפ', badStops: 'שרייבט וויפיל סטאפס (1 ביז 20)' });
       Object.assign(T.en, { stopsIncl: 'The price includes stops', stopsHowMany: 'How many stops?', stopsBadge: 'incl. {n} stops', stopsBadge1: 'incl. 1 stop', badStops: 'Enter how many stops (1 to 20)' });
       if (T.ru) Object.assign(T.ru, { stopsIncl: 'В цену входят остановки', stopsHowMany: 'Сколько остановок?', stopsBadge: 'вкл. {n} остановок', stopsBadge1: 'вкл. 1 остановку', badStops: 'Укажите число остановок (от 1 до 20)' });
@@ -1317,20 +1322,21 @@ function userRevsHtml(uid){
               <div class="field" data-field="to">${placeSelect('revTo', draft.to || '', t_('toPh'))}</div>
             </div>
             <div class="field" data-field="price">
-              <label class="plabel" for="revPrice">${esc(t_('pricePh'))}</label>
+              <label class="rtcheck" style="margin:0 0 8px"><input type="checkbox" id="revRound" ${draft.round ? 'checked' : ''}> <span>${esc(t_('roundTrip'))}</span></label>
+              <label class="plabel" for="revPrice" id="revPriceLbl">${esc(t_(draft.round ? 'priceNoWait' : 'pricePh'))}</label>
               <div class="pricewrap"><span class="dol">$</span><input id="revPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="${esc(draft.price || '')}"></div>
               <div id="routeHint" class="routeHint hidden"></div>
+              <div id="rtExtra" class="${draft.round ? '' : 'hidden'}">
+                <div class="opt" id="rtNote" style="font-size:12.5px;margin:6px 0 2px">${esc(t_('rtNoWaitNote'))}</div>
+                <label class="rtcheck"><input type="checkbox" id="revFree" ${draft.free ? 'checked' : ''}> <span>${esc(t_('firstHourFree'))}</span></label>
+                <label class="plabel" for="revHour" style="margin-top:8px">${esc(t_('hourlyPrice'))}</label>
+                <div class="pricewrap"><span class="dol">$</span><input id="revHour" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="${esc(draft.hour || '')}"></div>
+              </div>
               <label class="rtcheck"><input type="checkbox" id="revToll" ${draft.toll ? 'checked' : ''}> <span>${esc(t_('tollIncl'))}</span></label>
               <label class="rtcheck"><input type="checkbox" id="revStopsOn" ${draft.stopsOn ? 'checked' : ''}> <span>${esc(t_('stopsIncl'))}</span></label>
               <div id="stopsExtra" class="${draft.stopsOn ? '' : 'hidden'}">
                 <label class="plabel" for="revStops" style="margin-top:8px">${esc(t_('stopsHowMany'))}</label>
                 <div class="pricewrap stopswrap"><input id="revStops" type="number" inputmode="numeric" min="1" max="20" step="1" placeholder="1" value="${esc(draft.stops || '')}"></div>
-              </div>
-              <label class="rtcheck"><input type="checkbox" id="revRound" ${draft.round ? 'checked' : ''}> <span>${esc(t_('roundTrip'))}</span></label>
-              <div id="rtExtra" class="${draft.round ? '' : 'hidden'}">
-                <label class="rtcheck"><input type="checkbox" id="revFree" ${draft.free ? 'checked' : ''}> <span>${esc(t_('firstHourFree'))}</span></label>
-                <label class="plabel" for="revHour" style="margin-top:8px">${esc(t_('hourlyPrice'))}</label>
-                <div class="pricewrap"><span class="dol">$</span><input id="revHour" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="${esc(draft.hour || '')}"></div>
               </div>
             </div>
           </div>`;
@@ -1491,6 +1497,7 @@ function userRevsHtml(uid){
     document.addEventListener('change', (e) => {
       const el = e.target;
       if (el && el.id === 'revRound' && $('rtExtra')) $('rtExtra').classList.toggle('hidden', !el.checked);
+      if (el && el.id === 'revRound' && $('revPriceLbl')) $('revPriceLbl').textContent = t_(el.checked ? 'priceNoWait' : 'pricePh');   // v45
       if (el && el.id === 'revStopsOn' && $('stopsExtra')) {   // v43
         $('stopsExtra').classList.toggle('hidden', !el.checked);
         if (el.checked && $('revStops') && !$('revStops').value) $('revStops').value = '1';
