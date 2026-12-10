@@ -1494,6 +1494,17 @@ function userRevsHtml(uid){
     }
 
     document.addEventListener('input', () => { syncDraft(); });
+    // v46: the mouse wheel must never change a typed number (price 210 -> 209.99).
+    // Scrolling over a focused number box now just scrolls the page; the box loses focus first.
+    document.addEventListener('wheel', (e) => {
+      const el = e.target;
+      if (el && el.tagName === 'INPUT' && el.type === 'number' && document.activeElement === el) el.blur();
+    }, { capture: true, passive: true });
+    // v46: arrow up/down in a price box also changed it by one cent: blocked in the price boxes
+    document.addEventListener('keydown', (e) => {
+      const el = e.target;
+      if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && el && el.tagName === 'INPUT' && el.type === 'number' && (el.id === 'revPrice' || el.id === 'revHour')) e.preventDefault();
+    }, true);
     document.addEventListener('change', (e) => {
       const el = e.target;
       if (el && el.id === 'revRound' && $('rtExtra')) $('rtExtra').classList.toggle('hidden', !el.checked);
