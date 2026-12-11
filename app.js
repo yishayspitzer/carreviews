@@ -128,6 +128,11 @@
     } catch (e) {}
     // v43: stops included in the price
     try {
+      // v47: label on a price card for trips that had stops
+      Object.assign(T.yi, { withStops47: 'מיט סטאפס' });
+      Object.assign(T.en, { withStops47: 'With stops' });
+      Object.assign(T.ru, { withStops47: 'С остановками' });
+      Object.assign(T.es, { withStops47: 'Con paradas' });
       // v45: round trip -> price WITHOUT the waiting time (waiting is entered separately below)
       Object.assign(T.yi, { priceNoWait: 'פרייז אָן די ווארט-צייט', rtNoWaitNote: 'די ווארט-צייט שרייבט מען באזונדער אונטן' });
       Object.assign(T.en, { priceNoWait: 'Price without the waiting time', rtNoWaitNote: 'Enter the waiting time separately below' });
@@ -183,7 +188,7 @@ function userRevsHtml(uid){
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const stars = v => { const n = Math.round(Number(v) || 0); return '★'.repeat(n) + '☆'.repeat(5 - n); };
     const tone = v => v >= 4 ? 'good' : v >= 3 ? 'mid' : 'bad';
-    const money = v => '$' + (Number(v) % 1 ? Number(v).toFixed(2) : Number(v).toFixed(0));
+    const money = v => '$' + Math.round(Number(v));   // v47: prices are whole dollars, never cents
     const coreOf = r => {
       const vals = REQ_KEYS.map(k => r[k]).filter(v => v !== null && v !== undefined);
       return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
@@ -1175,7 +1180,7 @@ function userRevsHtml(uid){
 
     // v11: usual price on the chosen route (median of other reviews)
     const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-    const money$ = v => '$' + (Math.round(v * 100) / 100).toLocaleString('en-US');
+    const money$ = v => '$' + Math.round(v).toLocaleString('en-US');   // v47: whole dollars
     function updateRouteHint() {
       const el = $('routeHint');
       if (!el || !$('revFrom')) return;
@@ -1324,13 +1329,13 @@ function userRevsHtml(uid){
             <div class="field" data-field="price">
               <label class="rtcheck" style="margin:0 0 8px"><input type="checkbox" id="revRound" ${draft.round ? 'checked' : ''}> <span>${esc(t_('roundTrip'))}</span></label>
               <label class="plabel" for="revPrice" id="revPriceLbl">${esc(t_(draft.round ? 'priceNoWait' : 'pricePh'))}</label>
-              <div class="pricewrap"><span class="dol">$</span><input id="revPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="${esc(draft.price || '')}"></div>
+              <div class="pricewrap"><span class="dol">$</span><input id="revPrice" type="number" inputmode="decimal" min="0" step="1" placeholder="0" value="${esc(draft.price || '')}"></div>
               <div id="routeHint" class="routeHint hidden"></div>
               <div id="rtExtra" class="${draft.round ? '' : 'hidden'}">
                 <div class="opt" id="rtNote" style="font-size:12.5px;margin:6px 0 2px">${esc(t_('rtNoWaitNote'))}</div>
                 <label class="rtcheck"><input type="checkbox" id="revFree" ${draft.free ? 'checked' : ''}> <span>${esc(t_('firstHourFree'))}</span></label>
                 <label class="plabel" for="revHour" style="margin-top:8px">${esc(t_('hourlyPrice'))}</label>
-                <div class="pricewrap"><span class="dol">$</span><input id="revHour" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="${esc(draft.hour || '')}"></div>
+                <div class="pricewrap"><span class="dol">$</span><input id="revHour" type="number" inputmode="decimal" min="0" step="1" placeholder="0" value="${esc(draft.hour || '')}"></div>
               </div>
               <label class="rtcheck"><input type="checkbox" id="revToll" ${draft.toll ? 'checked' : ''}> <span>${esc(t_('tollIncl'))}</span></label>
               <label class="rtcheck"><input type="checkbox" id="revStopsOn" ${draft.stopsOn ? 'checked' : ''}> <span>${esc(t_('stopsIncl'))}</span></label>
@@ -1389,7 +1394,8 @@ function userRevsHtml(uid){
           return;
         }
         const groups = {};
-        priced.forEach(r => { const k = routeKey(r); (groups[k] = groups[k] || []).push(r); });
+        // v47: one-way, round trip and trips with stops are separate cards (never mixed in one average)
+        priced.forEach(r => { const k = routeKey(r) + '|' + (r.round_trip ? 1 : 0) + '|' + (Number(r.stops) > 0 ? 1 : 0); (groups[k] = groups[k] || []).push(r); });
         const gl = Object.values(groups).sort((a, b) => b.length - a.length);
         const cards = gl.map(arr => {
           const ps = arr.map(r => Number(r.price_paid));
@@ -1397,6 +1403,7 @@ function userRevsHtml(uid){
           const mn = Math.min(...ps), mx = Math.max(...ps);
           return `<div class="rt">
             <div class="rt-route">${ic('pin')} ${esc(routePair(arr[0]))}</div>
+            ${arr[0].round_trip || Number(arr[0].stops) > 0 ? `<div class="rt-kind">${rtBadge(arr[0])}${Number(arr[0].stops) > 0 ? ` <span class="rtbadge stops43">${esc(t_('withStops47'))}</span>` : ''}</div>` : ''}
             <div class="rt-price">${esc(money(Math.round(avg)))}</div>
             <div class="rt-sub">${arr.length > 1 ? `${esc(t_('avg'))} · ${esc(money(mn))}–${esc(money(mx))} · ` : ''}${arr.length} ${esc(t_('reportsWord'))}</div>
           </div>`;
@@ -1870,7 +1877,7 @@ function userRevsHtml(uid){
         const priceRaw = $('revPrice').value.trim();
         let price_paid = null;
         if (priceRaw !== '') {
-          price_paid = Math.round(Number(priceRaw) * 100) / 100;
+          price_paid = Math.round(Number(priceRaw));   // v47: whole dollars
           if (!isFinite(price_paid) || price_paid <= 0 || price_paid > 99999) return showMsg(msg, t_('badPrice'), false, 5000);
           if (!fromV || !toV) return toast(t_('priceNeedsRoute'), true, 5000);
         }
@@ -1899,7 +1906,7 @@ function userRevsHtml(uid){
           toll_included: price_paid !== null ? !!$('revToll').checked : false,
           stops,
           first_hour_free: isRound ? !!$('revFree').checked : false,
-          hourly_price: (isRound && hourRaw !== '' && isFinite(Number(hourRaw))) ? Math.round(Number(hourRaw) * 100) / 100 : null,
+          hourly_price: (isRound && hourRaw !== '' && isFinite(Number(hourRaw))) ? Math.round(Number(hourRaw)) : null,   // v47: whole dollars
           price: null,
           updated_at: new Date().toISOString()
         };
